@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "Power-5v-12v-24v") (type "KiCad") (uri "${KIPRJMOD}/library/Power-5v-12v-24v.kicad_sym") (options "") (descr "Parts made for this project"))
+)

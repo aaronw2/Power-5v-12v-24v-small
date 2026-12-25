@@ -1,0 +1,22 @@
+** Drc report for Power-5v-12v-24v.kicad_pcb **
+** Created on 2026-12-22T01:22:40 **
+** Report includes: Errors, Warnings **
+
+** Found 1 DRC violations **
+[lib_footprint_mismatch]: Footprint 'JST_SUR_SM04B-SURS-TF_1x04-1MP_P0.80mm_Horizontal' does not match copy in library 'Connector_JST'
+    Local override; warning
+    @(103.4000 mm, 116.7000 mm): Footprint J602
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Silkscreen clipped by board edge
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

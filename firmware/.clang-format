@@ -1,0 +1,12 @@
+BasedOnStyle: Google
+ColumnLimit: 80
+IndentWidth: 2
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortCaseLabelsOnASingleLine: true
+AlignConsecutiveAssignments: false
+ReflowComments: true
+BreakStringLiterals: true
+SortIncludes: Never
+DerivePointerAlignment: false
+PointerAlignment: Right

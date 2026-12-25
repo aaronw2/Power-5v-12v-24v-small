@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power board console emulator</title>
+<!-- Offline emulator of the USB Serial/JTAG console of PowerBoardTest and
+     PowerBoardApp (firmware/). Text and command handling follow
+     PowerBoardTest.ino, tests.cpp and PowerBoardApp/console.cpp; the board
+     behind them is made up. Styles follow the PowerBoardTest web page
+     (firmware/PowerBoardTest/web.cpp). -->
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:16px;max-width:980px;
+ color:#222}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 6px}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid #ddd;padding:4px 6px;text-align:left;
+ font-size:14px;vertical-align:top}
+.PASS{color:#070;font-weight:600}.FAIL{color:#c00;font-weight:600}
+.RUNNING{color:#06c;font-weight:600}.SKIPPED,.NOT{color:#888}
+button{padding:5px 10px;margin:2px;font-size:14px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:6px;
+ border:1px solid #999;vertical-align:middle}
+#prompt{background:#ffe9a8;padding:8px;font-weight:600;display:none}
+pre{background:#f4f4f4;padding:8px;font-size:12px;max-height:260px;
+ overflow:auto}
+.on{background:#bfe8bf}.muted{color:#777;font-size:13px}
+#term{max-height:none;height:380px;margin:0 0 6px}
+#line{font-family:monospace;font-size:14px;padding:4px;width:45%}
+</style></head><body>
+<h1>Power-5v-12v-24v console emulator</h1>
+<div class="muted">What the board prints on its USB port (USB Serial/JTAG,
+115200 baud), with a made-up board behind it: nothing is connected and every
+reading is simulated. Lines that start with [emulator] don't come from the
+firmware.</div>
+<div style="margin-top:6px">
+ <button id="tab-test" onclick="tab('test')">PowerBoardTest (test commands)</button>
+ <button id="tab-app" onclick="tab('app')">PowerBoardApp (numbered menus)</button>
+ <span class="muted" id="tabNote"></span></div>
+<div id="prompt"></div>
+
+<h2>Console</h2>
+<pre id="term"></pre>
+<div><input id="line" autocomplete="off" spellcheck="false"
+ aria-label="Line to send" placeholder="type a command, Enter sends it">
+ <button onclick="sendLine()">Send</button>
+ <button id="ctrlc" onclick="sendRaw('\x03')">Ctrl-C</button>
+ <button onclick="T.clear()">Clear screen</button></div>
+<div id="quick"></div>
+<div class="muted">Enter sends the line with CR LF, like the Arduino Serial
+Monitor. Up and Down bring back earlier lines.</div>
+
+<div id="testsBox">
+<h2>Tests <span class="muted">(what PowerBoardTest's web page shows)</span></h2>
+<table id="tests"></table></div>
+
+<h2>Board <span class="muted">(simulated)</span></h2>
+<table>
+<tr><td>USB-C cable</td><td><select id="src" onchange="replug()">
+ <option value="pc">PC USB port: 5 V, no PD (1.5 A)</option>
+ <option value="hub65" selected>65 W PD hub with data, to the PC</option>
+ <option value="dock100">100 W PD dock with data, to the PC</option>
+ </select> <button onclick="replug()">Plug in again</button>
+ <div class="muted">The board runs from this cable: changing it, or
+ plugging in again, restarts the firmware.</div></td></tr>
+<tr><td>SW101</td><td>lowest voltage <select id="swV" onchange="swChanged()">
+ <option>5</option><option>9</option><option selected>12</option>
+ <option>15</option><option>20</option></select> V,
+ current <select id="swA" onchange="swChanged()"><option>1</option>
+ <option>2</option><option selected>3</option><option>5</option></select> A
+ <span class="muted" id="swNote"></span></td></tr>
+<tr><td>Board temperature (U209)</td><td><input type="range" id="tB" min="10"
+ max="90" step="0.5" value="31" oninput="setTemps()" aria-label="Board temperature">
+ <span id="tBv"></span></td></tr>
+<tr><td>ESP32 chip temperature</td><td><input type="range" id="tC" min="20"
+ max="95" step="0.5" value="44.5" oninput="setTemps()" aria-label="ESP32 chip temperature">
+ <span id="tCv"></span></td></tr>
+<tr><td>Light sensor board on J202</td><td><label><input type="checkbox"
+ id="lsOn" checked onchange="setLight()"> plugged in</label>
+ <input type="range" id="lux" min="0" max="100" value="73"
+ oninput="setLight()" aria-label="Light level"> <span id="luxV"></span>
+ <span class="muted">(0x10 VEML7700, 0x44 STS4L)</span></td></tr>
+<tr><td>Fault to try</td><td><select id="fault" onchange="B.fault=this.value">
+ <option value="none">none</option>
+ <option value="short">short on J506 (motor 2)</option>
+ <option value="short12">12 V rail short</option>
+ <option value="swap">INA3221 channel 3 reversed</option>
+ <option value="boost">LM51261A silent on I2C</option>
+ <option value="drv">DRV81646 chain silent</option>
+ </select></td></tr>
+<tr><td>Buttons <span class="muted">(hold)</span></td><td id="btns"></td></tr>
+<tr><td>LEDs</td><td id="leds"></td></tr>
+<tr><td>Rails</td><td id="rails"></td></tr>
+<tr><td>Outputs J501-J508</td><td id="outs"></td></tr>
+<tr><td>J204 pins 2-5 (5 V outputs)</td><td id="j204"></td></tr>
+<tr><td>Eye LEDs on J203</td><td id="eyes"></td></tr>
+<tr><td>Readings</td><td id="reads"></td></tr>
+</table>
+
+<h2>What the emulator leaves out</h2>
+<div class="muted">The firmware's text and its command handling are copied
+from the source; the timings, register values (CONFIG1-3, the ULP program
+size), the MAC address and how the CYPD3177 picks a contract are examples.
+Not emulated: Wi-Fi and the web pages, Bluetooth, firmware updates, the
+expression language (expressions are listed but don't run), the JSON status
+and the eye effects' exact look. A missing PD match is shown as "no PD
+contract, VBUS switch off". Open this file with <b>#app</b> at the end of its
+address to start on PowerBoardApp.</div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const fx=(x,n)=>Number(x).toFixed(n);
+const hex2=v=>'0x'+(v&255).toString(16).toUpperCase().padStart(2,'0');
+const hex6=v=>(v&0xFFFFFF).toString(16).toUpperCase().padStart(6,'0');
+const degF=c=>Math.round(c*9/5+32);
+const BUILT='Dec 22 2026 09:41:27',MAC='34:85:18:A1:1A:2B',AP='PowerBoard-1A2B';
+const ABORT={};
+let gen=0;  // bumped at every restart: running tasks stop
+async function w(ms,g){await sleep(ms);if(g!==gen)throw ABORT;}
+const now=()=>performance.now();
+
+// ---- Terminal: \r, \n, \b and ESC[K, as a serial monitor shows them -------
+class Term{
+ constructor(el){this.el=el;this.clear();}
+ clear(){this.lines=[''];this.row=0;this.col=0;this.draw();}
+ write(s){
+  for(let i=0;i<s.length;i++){
+   const ch=s[i];
+   if(ch==='\x1b'&&s[i+1]==='['){
+    let j=i+2;while(j<s.length&&/[0-9;]/.test(s[j]))j++;
+    if(s[j]==='K')this.lines[this.row]=this.lines[this.row].slice(0,this.col);
+    i=j;continue;
+   }
+   if(ch==='\r'){this.col=0;continue;}
+   if(ch==='\n'){this.row++;if(this.row>=this.lines.length)this.lines.push('');
+    this.col=0;continue;}
+   if(ch==='\b'){if(this.col)this.col--;continue;}
+   if(ch<' ')continue;
+   let l=this.lines[this.row];
+   if(l.length<this.col)l=l.padEnd(this.col);
+   this.lines[this.row]=l.slice(0,this.col)+ch+l.slice(this.col+1);
+   this.col++;
+  }
+  const cut=this.lines.length-3000;
+  if(cut>0){this.lines.splice(0,cut);this.row-=cut;}
+  this.draw();
+ }
+ draw(){
+  const e=this.el,end=e.scrollTop+e.clientHeight>=e.scrollHeight-8;
+  e.textContent=this.lines.join('\n');
+  if(end)e.scrollTop=e.scrollHeight;
+ }
+}
+const T=new Term($('term'));
+const print=s=>T.write(s);
+const println=s=>T.write(s+'\r\n');
+const note=s=>T.write('[emulator] '+s+'\r\n');
+
+// ---- The board ---------------------------------------------------------------
+function fixed(mv,ma){return{fixed:true,mv,ma,
+ text:`Fixed ${fx(mv/1000,2)} V ${fx(ma/1000,2)} A (${fx(mv*ma/1e6,1)} W)`};}
+function pps(lo,hi,ma){return{fixed:false,mv:hi,ma,
+ text:`PPS ${fx(lo/1000,1)}-${fx(hi/1000,1)} V ${fx(ma/1000,2)} A`};}
+const SRC={
+ pc:{pdos:[],rp:1500},
+ hub65:{pdos:[fixed(5000,3000),fixed(9000,3000),fixed(12000,3000),
+  fixed(15000,3000),fixed(20000,3250),pps(3300,21000,3000)]},
+ dock100:{pdos:[fixed(5000,3000),fixed(9000,3000),fixed(15000,3000),
+  fixed(20000,5000),pps(3300,21000,5000)]}};
+const B={src:'hub65',swV:12,swA:3,tempC:31,chipC:44.5,lsOn:true,lux:150,
+ fault:'none',btn:[false,false,false,false],boot:false,en:[true,false,false],
+ v12:12000,boostV:0,boostMode:'pin',outs:0,j204:[0,0,0,0],led:0x101010,
+ pdReq:0,pd:null,faultCount:0,eyes:[null,null],status:null};
+const RN=['5V','12V','36V'];
+
+function negotiate(){
+ const s=SRC[B.src];
+ const none=rp=>B.pd={attached:true,pd:false,mv:5000,ma:rp,rp,vbusMv:5040,
+  sw:false,pos:0,pdo:null};
+ if(!s.pdos.length)return none(s.rp);
+ let i=-1,ma=B.swA*1000;
+ if(B.pdReq){
+  i=s.pdos.findIndex(p=>p.fixed&&p.mv===B.pdReq);
+  if(i>=0)ma=s.pdos[i].ma;
+ }else s.pdos.forEach((p,k)=>{
+  if(p.fixed&&p.mv>=B.swV*1000&&p.ma>=ma&&(i<0||p.mv>s.pdos[i].mv))i=k;});
+ if(i<0)return none(3000);
+ const p=s.pdos[i];
+ return B.pd={attached:true,pd:true,mv:p.mv,ma,rp:3000,vbusMv:p.mv+30,sw:true,
+  pos:i+1,pdo:p};
+}
+const offeredMa=mv=>{const p=SRC[B.src].pdos.find(p=>p.fixed&&p.mv===mv);
+ return p?p.ma:0;};
+const sw=()=>!!(B.pd&&B.pd.sw);
+const good=[()=>B.en[0]&&sw(),()=>B.en[1]&&sw()&&B.fault!=='short12',
+ ()=>B.en[2]&&sw()];
+// PG_12 is the TPS55289's fault output: high unless it reports a fault.
+const pgPin=r=>r===1?!(B.en[1]&&sw()&&B.fault==='short12'):good[r]();
+const driversPowered=()=>good[1]();
+const silent=()=>B.fault==='drv';
+function outState(){
+ if(!driversPowered())return 0;
+ if(silent())return 0xFF;
+ return B.outs&~outFault();
+}
+function outFault(){
+ if(!driversPowered())return 0;
+ if(silent())return 0xFF;
+ return B.fault==='short'?B.outs&0x20:0;
+}
+function boostAnswers(){return B.en[2]&&sw()&&B.fault!=='boost';}
+function boostState(){return B.boostMode==='dem'?'Active DEM':'Active FPWM';}
+function meas(){
+ const st=driversPowered()&&!silent()?outState():0,vb=sw()?B.pd.vbusMv:0;
+ let fans=0,mot=0;
+ for(let i=0;i<8;i++)if(st>>i&1){if(i<4)fans++;else mot++;}
+ const m={vb};
+ m.v5=good[0]()?5020:0;
+ m.i5=good[0]()?120+(FW===APP?APP.extra5Ma():0):0;
+ m.v12=good[1]()?B.v12+10:0;m.i12=good[1]()?6+fans*150:0;
+ const w36=good[2]()?mot*0.1*(B.boostV||36):0;
+ let iin=good[2]()?34+Math.round(w36*1e6/Math.max(vb,1)/0.92):0;
+ if(B.fault==='swap')iin=-iin;
+ m.vin=vb;m.iin=iin;return m;
+}
+const monText=(mv,ma)=>`${fx(mv/1000,2)} V, ${fx(ma/1000,2)} A`;
+function scan(){
+ const a=[0x08,0x40,0x48];
+ if(B.lsOn)a.push(0x10,0x44);
+ if(boostAnswers())a.push(0x60);
+ if(B.en[1]&&sw())a.push(0x74);
+ return a.sort((x,y)=>x-y);
+}
+function lux(){const v=+$('lux').value;return Math.pow(10,-1+4.3*v/100);}
+
+// ---- Serial input: one character at a time, in order ---------------------------
+let FW=null;
+const rxQ=[];let rxBusy=false;
+function sendRaw(s){for(const c of s)rxQ.push(c);pump();}
+async function pump(){
+ if(rxBusy)return;rxBusy=true;
+ try{while(rxQ.length){const c=rxQ.shift();await FW.rx(c);}}
+ catch(e){if(e!==ABORT)throw e;}
+ rxBusy=false;
+}
+const hist=[];let histAt=0;
+function sendLine(text){
+ const l=text!==undefined?text:$('line').value;
+ if(text===undefined){$('line').value='';if(l&&hist[hist.length-1]!==l)hist.push(l);
+  histAt=hist.length;}
+ sendRaw(l+'\r\n');
+}
+$('line').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){sendLine();e.preventDefault();}
+ else if(e.key==='ArrowUp'&&histAt>0){$('line').value=hist[--histAt];e.preventDefault();}
+ else if(e.key==='ArrowDown'){histAt=Math.min(hist.length,histAt+1);
+  $('line').value=hist[histAt]||'';e.preventDefault();}
+});
+
+// ---- PowerBoardTest ------------------------------------------------------------
+const HELP='\nCommands:\n'+
+'  all               run every test (stops at the first failure)\n'+
+'  all -c            run every test, continue after failures\n'+
+'  quick             run all tests except the interactive button test\n'+
+'  test <id|n>       run one test\n'+
+'  list              list tests and last results\n'+
+'  rail <5|12|36> <on|off>\n'+
+'  12v               12V setting, 12V/5V currents and faults\n'+
+'  12v v <6-12>      set the 12V rail (fan speed; J301 too)\n'+
+'  out <1-8> <on|off>  switch motor output J501..J508 (12V rail must be on)\n'+
+'  outs <hex>        set all 8 motor outputs at once (bit0 = J501)\n'+
+'  drv               read DRV81646 state/fault bits\n'+
+'  pd                USB-PD contract and source PDOs seen\n'+
+'  pd caps           ask the source for its PDOs (VBUS may blink)\n'+
+'  pd v <5|9|12|15|20>  ask for this voltage (turns 12V/36V off)\n'+
+'  pd default        back to the SW101 setting (turns 12V/36V off)\n'+
+'  boost             LM51261A state, status and registers\n'+
+'  boost v <6-36>    set 36V-rail VOUT by I2C (kept until reboot)\n'+
+'  boost track       VOUT from the ATRK resistor again\n'+
+'  boost dem|fpwm|pin  light-load mode (pin = FPWM on this board)\n'+
+'  boost clear       clear latched LM51261A flags\n'+
+'  led <rrggbb>      set the status LED colour\n'+
+'  j204 <2-5> <0|1>  drive a J204 5V output\n'+
+'  status            rails, PD contract, temperature, buttons\n'+
+'  scan              I2C bus scan\n'+
+'  off               everything off (5V stays on)\n'+
+'  wifi <ssid> <pw>  save Wi-Fi credentials and reboot\n'+
+'  wifi clear        forget Wi-Fi credentials (access point mode)\n'+
+'  net               show network / OTA address\n'+
+'  reboot';
+const TESTS=[['mcu','MCU, flash and PSRAM',0xFFFFFF,false],
+ ['i2c','I2C bus scan',0x00FFFF,false],['temp','TMP102 temperature',0x0000FF,false],
+ ['usbpd','USB-PD contract (CYPD3177)',0xFF00FF,false],
+ ['5v','5V rail (TPS552892)',0xFFFF00,false],['12v','12V rail (TPS55289)',0xFF6000,false],
+ ['36v','36V rail (LM51261A)',0xFF0080,false],['drvspi','DRV81646 SPI chain',0x8000FF,false],
+ ['motors','Motor outputs J501-J508',0x00A0A0,false],['j204','J204 5V outputs',0x0060FF,false],
+ ['buttons','J205 buttons and BOOT',0xFFA000,true],['wifi','Wi-Fi and OTA',0x60C0FF,false]];
+const LED_IDLE=0x101010,LED_PASS=0x00FF00,LED_FAIL=0xFF0000;
+const netDesc=()=>`Access point ${AP} (password powerboard)  http://192.168.4.1/`;
+const RISE=[3,12,9];  // ms until PG / in range [emulator]
+function setRail(r,on){B.en[r]=on;}
+async function railWait(r,on,tmo,g){
+ if(on){
+  if(good[r]()){const t=RISE[r]+Math.floor(Math.random()*3);await w(t,g);return t;}
+  await w(tmo,g);return -1;
+ }
+ if(!pgPin(r)){await w(2,g);return 0;}
+ await w(tmo,g);return -1;
+}
+function safeState(){
+ if(driversPowered())B.outs=0;
+ B.j204=[0,0,0,0];B.en[2]=false;B.en[1]=false;B.en[0]=true;
+}
+
+const TF={
+ name:'test',
+ start(reason){
+  this.line='';this.busy=false;this.prompt='';this.bootSince=0;this.caps=false;
+  this.res=TESTS.map(()=>({s:0,msg:'',ms:0}));
+  safeState();B.outs=0;B.led=LED_IDLE;B.boostV=0;B.boostMode='pin';
+  println(`PowerBoardTest 1.4.0-small (${BUILT})`);
+  println('Network: '+netDesc());
+  println(HELP);print('> ');
+ },
+ async rx(c){
+  if(c==='\r'||c==='\n'){
+   if(this.line.length){println('');const l=this.line;this.line='';
+    await this.command(l,gen);print('> ');}
+   this.line='';
+  }else if(c==='\b'||c==='\x7f'){this.line=this.line.slice(0,-1);}
+  else{this.line+=c;print(c);}
+ },
+ tick(){
+  if(!this.busy&&B.boot){
+   if(!this.bootSince)this.bootSince=now();
+   else if(this.bootSince>0&&now()-this.bootSince>1000){this.bootSince=-1;this.startRun(-1,true,true);}
+  }else if(!B.boot)this.bootSince=0;
+ },
+ findId(id){
+  id=(id||'').toLowerCase();
+  return TESTS.findIndex((t,i)=>t[0]===id||parseInt(id)===i+1);
+ },
+ startRun(idx,inter,stop){
+  if(this.busy)return false;
+  this.busy=true;this.task(idx,inter,stop,gen);return true;
+ },
+ async task(idx,inter,stop,g){
+  try{
+   let allOk=true;
+   const first=idx<0?0:idx,last=idx<0?TESTS.length-1:idx;
+   if(idx<0)this.res.forEach(r=>{r.s=0;r.msg='';r.ms=0;});
+   for(let i=first;i<=last;i++){
+    if(TESTS[i][3]&&!inter&&idx<0){this.res[i]={s:4,msg:'skipped (quick run)',ms:0};continue;}
+    const ok=await this.runOne(i,g);allOk=allOk&&ok;
+    if(!ok&&stop&&idx<0){
+     for(let j=i+1;j<TESTS.length;j++)this.res[j]={s:4,msg:'not run after failure',ms:0};
+     break;
+    }
+   }
+   this.prompt='';safeState();B.led=allOk?LED_PASS:LED_FAIL;
+   println(`=== ${idx<0?'Test run':TESTS[idx][1]}: ${allOk?'ALL PASS':'FAILED'} ===`);
+   this.busy=false;
+  }catch(e){if(e!==ABORT)throw e;}
+ },
+ async runOne(i,g){
+  const t=TESTS[i];this.res[i]={s:1,msg:'',ms:0};B.led=t[2];
+  println(`[${i+1}/${TESTS.length}] ${t[1]} ...`);
+  const t0=now(),[ok,msg]=await this['t_'+t[0]](g);
+  this.res[i]={s:ok?2:3,msg,ms:Math.round(now()-t0)};
+  println(`[${i+1}/${TESTS.length}] ${t[1]}: ${ok?'PASS':'FAIL'} - ${msg}`);
+  if(!ok)B.led=LED_FAIL;
+  return ok;
+ },
+ async t_mcu(g){await w(5,g);
+  return[true,`ESP32-S3 rev 2, flash 16 MB, PSRAM 8.00 MB, MAC ${MAC}`];},
+ async t_i2c(g){await w(30,g);const f=scan();
+  return[true,'found:'+f.map(a=>' '+hex2(a)).join('')];},
+ async t_temp(g){await w(5,g);
+  const c=B.tempC,alert=c>=80;  // TMP102 power-up T_HIGH: 80 C
+  let m=fx(c,2)+' C, ALERT '+(alert?'active':'inactive');
+  if(c<5||c>60)m+=' - outside 5..60 C';
+  return[c>=5&&c<=60&&!alert,m];},
+ async t_usbpd(g){await w(20,g);
+  const c=B.pd,s=SRC[B.src];
+  let m=`DEVICE_MODE 0x95, VBUS ${fx(c.vbusMv/1000,1)} V`;
+  if(c.pd)m+=`, PD contract ${fx(c.mv/1000,1)} V / ${fx(c.ma/1000,2)} A (${c.pdo.text})`;
+  else m+=`, no PD contract, Type-C ${c.rp} mA`;
+  m+=', VBUS switch '+(c.sw?'on':'OFF');
+  if(this.caps&&s.pdos.length){
+   const mx=pdMax(s);
+   m+=`, source offers ${s.pdos.length} PDOs, max ${fx(mx.v/1000,1)} V / ${fx(mx.w/1000,0)} W`;
+   s.pdos.forEach((p,i)=>println(`  source PDO ${i+1}: ${p.text}`));
+  }
+  return[c.vbusMv>=4500&&c.sw,m];},
+ async railCycle(r,onMs,offFatal,g){
+  setRail(r,false);await w(50,g);setRail(r,true);
+  const t=await railWait(r,true,onMs,g);
+  let m=RN[r]+(t>=0?` good after ${t} ms`:` NOT good after ${onMs} ms`);
+  await w(200,g);
+  const still=good[r]();if(t>=0&&!still)m+=', dropped out';
+  const mm=meas();m+=', '+(r===1?monText(mm.v12,mm.i12):monText(mm.v5,mm.i5));
+  setRail(r,false);
+  const off=await railWait(r,false,500,g)>=0;
+  m+=off?', PG low after disable':', PG still high after disable';
+  if(r===0){setRail(0,true);await railWait(0,true,onMs,g);}
+  return[t>=0&&still&&(off||!offFatal),m];
+ },
+ async t_5v(g){return this.railCycle(0,500,false,g);},
+ async t_12v(g){
+  B.v12=12000;
+  let [ok,m]=await this.railCycle(1,1000,false,g);
+  if(!ok)return[false,m];
+  setRail(1,true);ok=await railWait(1,true,1000,g)>=0;
+  await w(200,g);setRail(1,false);
+  m+=', no faults';return[ok,m];
+ },
+ async t_36v(g){
+  setRail(2,false);await w(50,g);setRail(2,true);
+  const t=await railWait(2,true,3000,g);
+  let m=t>=0?`nFAULT high after ${t} ms`:'nFAULT still low after 3000 ms',ok=t>=0;
+  await w(20,g);
+  if(boostAnswers()){
+   const v=B.boostV?B.boostV-6:0x3F;
+   m+=`, LM51261A VOUT reg ${hex2(v)}`+(v>=0x37?' (ATRK pin)':` (${6+v} V)`);
+   m+=`, state ${boostState()}, status ok`;
+  }else{m+=', LM51261A did not answer at 0x60';ok=false;}
+  const mm=meas();
+  m+=`, input ${fx(mm.iin/1000,3)} A from ${fx(mm.vin/1000,1)} V`;
+  if(mm.vin<4500){m+=' - VBUS reads low (channel 3 not connected?)';ok=false;}
+  if(mm.iin<-12){m+=' - negative: IN+3 and IN-3 swapped?';ok=false;}
+  else if(mm.iin>300){m+=' - too much with nothing connected';ok=false;}
+  setRail(2,false);
+  const off=await railWait(2,false,500,g)>=0;
+  m+=off?', nFAULT low after disable':', nFAULT still high after disable';
+  return[ok&&off,m];
+ },
+ async suppliesOn(g){
+  let m='',ok=true;B.v12=12000;
+  for(const [r,tmo] of [[1,1000],[2,3000]]){
+   if(!B.en[r])setRail(r,true);
+   if(await railWait(r,true,tmo,g)<0){m+=RN[r]+' rail did not report good. ';ok=false;}
+  }
+  await w(20,g);return[ok,m];
+ },
+ async t_drvspi(g){
+  let [ok,m]=await this.suppliesOn(g);
+  if(!driversPowered())return[false,m+' - +12V not up: the chain has no supply, nothing sent'];
+  B.outs=0;await w(5,g);
+  const raw=silent()?0xFF:0;
+  m+=`idle response U501 ${hex2(raw)} U502 ${hex2(raw)}, SPISTAT 1`;
+  if(silent()){m+=' - no data from chain (check VM1/VM2, SPI mode resistors)';ok=false;}
+  m+=silent()?', parity error NOT detected':', parity error detected';
+  return[ok&&!silent(),m];
+ },
+ async t_motors(g){
+  let [ok,m]=await this.suppliesOn(g);
+  if(!driversPowered())return[false,m+' - +12V not up: the chain has no supply, nothing sent'];
+  for(let ch=0;ch<8;ch++){
+   B.outs=1<<ch;await w(500,g);
+   const st=outState(),f=outFault(),glitch=f!==0;
+   if(glitch)B.faultCount++;
+   B.outs=0;await w(5,g);
+   const chOk=!glitch&&st===(1<<ch)&&outState()===0;
+   println(`  J${501+ch}: state ${hex2(st)} fault ${hex2(f)} SPISTAT 1 nFAULT ${glitch?'went LOW':'high'} -> ${chOk?'ok':'FAIL'}`);
+   m+=`J${501+ch}`+(chOk?' ok  ':' FAIL  ');ok=ok&&chOk;
+  }
+  return[ok,m];
+ },
+ async t_j204(g){
+  if(!good[0]())return[false,'5V rail not good'];
+  this.prompt='Watch J204 pins 2-5 (5V outputs): walking 1, three passes';
+  println('  '+this.prompt);
+  for(let p=0;p<3;p++)for(let i=0;i<4;i++){B.j204=[0,1,2,3].map(j=>j===i?1:0);await w(300,g);}
+  B.j204=[0,0,0,0];this.prompt='';
+  return[true,'walking 1 sent on IO41, IO42, IO39, IO40 - confirm with scope/LEDs'];
+ },
+ async waitPress(down,what,g,st){
+  this.prompt='Press '+what;println(`  ${this.prompt} (20 s)`);
+  const t0=now();
+  while(now()-t0<20000){
+   if(down()){await w(30,g);
+    if(down()){B.led=0xFFFFFF;println(`  ${what} pressed`);
+     while(down()&&now()-t0<20000)await w(5,g);
+     await w(30,g);B.led=0xFFA000;return true;}}
+   await w(10,g);
+  }
+  st.msg+=what+' not pressed; ';return false;
+ },
+ async t_buttons(g){
+  const stuck=B.btn.map((d,i)=>d?' J205-'+(i+2):'').join('');
+  if(stuck)return[false,'pressed before test:'+stuck];
+  const st={msg:''};let ok=true;
+  for(let i=0;i<4;i++)
+   ok=await this.waitPress(()=>B.btn[i],`button on J205 pin ${i+2} (GPIO${3+i})`,g,st)&&ok;
+  ok=await this.waitPress(()=>B.boot,'BOOT button (SW202)',g,st)&&ok;
+  this.prompt='';
+  return[ok,ok?'J205 pins 2-5 and BOOT detected':st.msg];
+ },
+ async t_wifi(g){await w(5,g);return[true,`access point ${AP}, http://192.168.4.1/, OTA ready`];},
+
+ async command(line,g){
+  line=line.trim();if(!line)return;
+  let sp=line.indexOf(' ');
+  const cmd=(sp<0?line:line.slice(0,sp)).toLowerCase();
+  const args=sp<0?'':line.slice(sp+1).trim();
+  let a1=args,a2='';sp=args.indexOf(' ');
+  if(sp>=0){a1=args.slice(0,sp);a2=args.slice(sp+1).trim();}
+  if(cmd==='help'||cmd==='?')println(HELP);
+  else if(cmd==='all'){if(!this.startRun(-1,true,a1!=='-c'))println('busy');}
+  else if(cmd==='quick'){if(!this.startRun(-1,false,true))println('busy');}
+  else if(cmd==='test'){const i=this.findId(a1);
+   if(i<0)println("unknown test - see 'list'");
+   else if(!this.startRun(i,true,true))println('busy');}
+  else if(cmd==='list')this.list();
+  else if(cmd==='status')this.status();
+  else if(cmd==='net')println(netDesc());
+  else if(cmd==='reboot')restart('software restart');
+  else if(cmd==='scan'){const f=scan();print(f.map(a=>hex2(a)+' ').join(''));
+   println(f.length?'':'nothing found');}
+  else if(cmd==='wifi'){
+   if(!a1){println('wifi <ssid> <password> | wifi clear');return;}
+   println('saved, rebooting');note('Wi-Fi isn\'t emulated: the board restarts as an access point');
+   await w(200,g);restart('software restart');
+  }
+  else if(this.busy)println('a test is running');
+  else if(cmd==='rail'){
+   const on=a2==='on'||a2==='1',r=a1==='5'?0:a1==='12'?1:a1==='36'?2:-1;
+   if(r<0){println('rail <5|12|36> <on|off>');return;}
+   if(!on&&r&&driversPowered())B.outs=0;
+   setRail(r,on);await w(r===2?300:100,g);
+   println(`${RN[r]} rail ${on?'on':'off'}, PG ${pgPin(r)?'good':'low'}`);
+  }
+  else if(cmd==='out'||cmd==='outs'){
+   if(!driversPowered()){println('turn on the 12V rail first: +12V (VM1) powers U501, which passes the frames to U502');return;}
+   let o=B.outs;
+   if(cmd==='outs')o=parseInt(a1,16)&255||0;
+   else{const ch=parseInt(a1);
+    if(!(ch>=1&&ch<=8)){println('out <1-8> <on|off>');return;}
+    o=(a2==='on'||a2==='1')?o|1<<(ch-1):o&~(1<<(ch-1));}
+   B.outs=o;const f=outFault();if(f)B.faultCount++;
+   println(`commanded ${hex2(o)}, state ${hex2(outState())}, fault ${hex2(f)}`);
+  }
+  else if(cmd==='drv'){
+   if(!driversPowered()){println('+12V is off: the drivers have no supply (rail 12 on)');return;}
+   const st=outState(),f=outFault();
+   const enc=d=>{let r=0;for(let k=0;k<4;k++){r|=(st>>(4*d+k)&1)<<(2*k);r|=(f>>(4*d+k)&1)<<(2*k+1);}return r;};
+   println(`U501 ${hex2(enc(0))} U502 ${hex2(enc(1))}  state ${hex2(st)} fault ${hex2(f)} SPISTAT 1 nFAULT ${f?'LOW':'high'}${silent()?' (no response: VM off?)':''}`);
+  }
+  else if(cmd==='pd')await this.pd(a1,a2,g);
+  else if(cmd==='12v')this.buck(a1,a2);
+  else if(cmd==='boost')this.boost(a1,a2);
+  else if(cmd==='led')B.led=parseInt(a1,16)||0;
+  else if(cmd==='j204'){const p=parseInt(a1);
+   if(!(p>=2&&p<=5)){println('j204 <2-5> <0|1>');return;}
+   B.j204[p-2]=(a2==='1'||a2==='on')?1:0;}
+  else if(cmd==='off'){safeState();B.led=LED_IDLE;}
+  else println("unknown command - type 'help'");
+ },
+ list(){
+  const st=['-','RUNNING','PASS','FAIL','SKIPPED'];
+  TESTS.forEach((t,i)=>println(`${String(i+1).padStart(2)} ${t[0].padEnd(8)} ${t[1].padEnd(32)} ${st[this.res[i].s].padEnd(8)} ${this.res[i].msg}`));
+ },
+ status(){
+  for(let r=0;r<3;r++)
+   println(`${RN[r].padEnd(4)} rail: ${B.en[r]?'on ':'off'}, PG ${pgPin(r)?'good':'low'}`);
+  const m=meas();
+  println(`12V: ${monText(m.v12,m.i12)}   5V: ${monText(m.v5,m.i5)}   36V input: ${monText(m.vin,m.iin)}`);
+  const c=B.pd;
+  println(`USB-PD: VBUS ${fx(c.vbusMv/1000,1)} V, contract ${fx(c.mv/1000,1)} V / ${fx(c.ma/1000,2)} A${c.pd?'':' (Type-C only)'}, VBUS switch ${c.sw?'on':'off'}`);
+  println(`Temperature: ${fx(B.tempC,2)} C`);
+  println(`ESP32 chip: ${fx(B.chipC,1)} C`);
+  println(`Motor outputs: ${hex2(B.outs)}, ~PWR_SW_FAULT ${outFault()?'ACTIVE':'inactive'} (${B.faultCount} interrupts)`);
+  println(`Buttons J205-2..5: ${B.btn.map(b=>b?1:0).join(' ')}, BOOT ${B.boot?1:0}`);
+  println(`LED: ${hex6(B.led)}`);
+ },
+ async pd(a1,a2,g){
+  if(a1==='v'||a1==='default'){
+   const v=a1==='v'?parseInt(a2)||0:0;
+   if(a1==='v'&&![5,9,12,15,20].includes(v)){println('pd v <5|9|12|15|20>');return;}
+   safeState();setRail(0,false);
+   let msg;
+   if(v&&!offeredMa(v*1000))msg=`the charger doesn't offer ${v} V (see "pd caps"), contract not changed`;
+   else{
+    B.pdReq=v*1000;negotiate();await w(400,g);this.caps=true;
+    const c=B.pd,ok=c.pd&&(!v||c.mv===v*1000);
+    msg=`${ok?'new contract ':'FAILED, now '}${fx(c.mv/1000,1)} V / ${fx(c.ma/1000,2)} A, VBUS ${fx(c.vbusMv/1000,1)} V, VBUS switch ${c.sw?'on':'off'}`;
+    if(c.pd)setTimeout(()=>{if(g===gen)println('USB-PD event: PD contract negotiation complete');},150);
+   }
+   setRail(0,true);
+   println(msg);println('12V and 36V rails are off: turn them on with "rail"');return;
+  }
+  if(a1&&a1!=='caps'){println('pd [caps | v <5|9|12|15|20> | default]');return;}
+  const c=B.pd,s=SRC[B.src];
+  println(`VBUS ${fx(c.vbusMv/1000,2)} V, ${c.pd?'PD contract':'Type-C'}, VBUS switch ${c.sw?'on':'off'}`);
+  if(c.pd)println(`contract: ${c.pdo.text}, RDO position ${c.pos}, ${c.ma} mA`);
+  if(a1==='caps'){await w(300,g);if(s.pdos.length)this.caps=true;}
+  const n=this.caps?s.pdos.length:0;
+  if(!n){println(a1==='caps'?'no source capabilities received':'no source PDOs seen since boot ("pd caps" asks for them)');return;}
+  s.pdos.forEach((p,i)=>println(`  PDO ${i+1}: ${p.text}`));
+  const mx=pdMax(s);
+  println(`max ${fx(mx.v/1000,1)} V, ${fx(mx.a/1000,2)} A, ${fx(mx.w/1000,0)} W`);
+ },
+ buck(a1,a2){
+  if(a1==='v'){const mv=Math.round(parseFloat(a2)*1000);
+   if(!(mv>=6000&&mv<=12000)){println('12v v <6-12>, or no answer from the TPS55289');return;}
+   B.v12=mv;}
+  else if(a1){println('12v [v <volts>]');return;}
+  println(`12V rail ${B.en[1]?'on':'off'}, set to ${fx(B.v12/1000,2)} V`);
+  const m=meas();
+  println(`12V: ${monText(m.v12,m.i12)}   5V: ${monText(m.v5,m.i5)}   36V input: ${monText(m.vin,m.iin)}`);
+  println('faults since last read: '+(B.en[1]&&sw()&&B.fault==='short12'?'12V short circuit; ':'none'));
+ },
+ boost(a1,a2){
+  if(!B.en[2]){println('36V rail is off (rail 36 on): the LM51261A only answers while EN is high');return;}
+  const ans=boostAnswers();
+  if(a1==='v'){const v=parseInt(a2);
+   if(!(v>=6&&v<=36)){println('boost v <6-36>');return;}
+   if(ans)B.boostV=v;}
+  else if(a1==='track'){if(ans)B.boostV=0;}
+  else if(a1==='dem'||a1==='fpwm'||a1==='pin'){if(ans)B.boostMode=a1;}
+  else if(a1==='clear'){}
+  else if(a1){println('boost [v <volts> | track | dem | fpwm | pin | clear]');return;}
+  if(a1&&!ans)println('I2C write failed');
+  if(!ans){println('LM51261A not answering at 0x60');return;}
+  const v=B.boostV?B.boostV-6:0x3F;
+  println(`state ${boostState()}, status ok, VOUT ${B.boostV?B.boostV+' V (I2C)':'ATRK pin'}`);
+  println(`VOUT ${hex2(v)} CONFIG1 0x00 CONFIG2 0x00 CONFIG3 0x00`);
+ }
+};
+function pdMax(s){
+ return{v:Math.max(...s.pdos.map(p=>p.mv)),a:Math.max(...s.pdos.map(p=>p.ma)),
+  w:Math.max(...s.pdos.filter(p=>p.fixed).map(p=>p.mv*p.ma/1000))};
+}
+
+// ---- PowerBoardApp -------------------------------------------------------------
+const MENU_NAMES=['main','status','outputs','rails','limits','eyes','blower',
+ 'usb-pd','wifi','faults','system'];
+const [M_MAIN,M_STATUS,M_OUT,M_RAIL,M_LIMIT,M_EYES,M_BLOWER,M_PD,M_WIFI,M_FAULT,M_SYSTEM]=
+ [0,1,2,3,4,5,6,7,8,9,10];
+const FX=['steady','throb','blink','rainbow','flicker','fire'];
+const LV=['ok','warn','fail','short'];
+const PB=['warn','error','fail','short'];
+const CONN=['J501','J502','J503','J504','J505','J506','J507','J508'];
+const RAILN=['5v','12v','36v'];
+const DEFAULTS={v12Mv:12000,v36V:0,i12WarnMa:1500,i12CritMa:1900,i5WarnMa:3000,
+ i5CritMa:3600,i36WarnMa:2500,i36CritMa:4000,tempWarnC:50,tempCritC:65,
+ tempShutdownC:75,chipWarnC:70,chipCritC:75,blowerAuto:true,blowerDutyPct:60,
+ blowerOffC:35,blowerStartC:40,blowerFullC:55,blowerMinPct:25,blowerMaxPct:100,
+ blowerBoost:true,eyesOn:true,eyeBrightness:40,eyeColor:[0x00A0FF,0x00A0FF],
+ eyeLeds:[1,2],statusLeds:[0],statusBrightness:15,eyeEffect:'steady',eyeSpeed:50,
+ lightOn:true,lightStatus:true,lightDarkPct:25,lightDarkLux:5,lightBrightLux:200,
+ bleOn:true,blePasskey:'123456',apSsid:'',apPass:'powerboard',otaPass:'powerboard',
+ staSsid:'',staPass:'',restoreOnBoot:false,pdRequestMv:0,
+ outName:['Fans 1','Fans 2','Fans 3','Fans 4','Motor 1','Motor 2','Motor 3','Motor 4']};
+let S=JSON.parse(JSON.stringify(DEFAULTS));
+const SCRIPTS=[{name:'Snarl',button:0},{name:'Fans 1 on/off',button:0},
+ {name:'Fan speed steps',button:0},{name:'Rainbow while held',button:0},
+ {name:'Random eyes',button:0}];
+const hexColor=c=>'#'+hex6(c);
+const volts=mv=>fx(mv/1000,2)+' V',amps=ma=>fx(ma/1000,2)+' A';
+const onOff=b=>b?'on':'off';
+const degText=c=>fx(c,1)+' C ('+fx(c*9/5+32,0)+' F)';
+const speedToMs=s=>8000*Math.pow(64,-(Math.min(100,Math.max(1,s))-1)/99);
+const apSsid=()=>S.apSsid||AP;
+
+const APP={
+ name:'app',boots:0,problems:[],
+ start(reason){
+  this.boots++;this.t0=now();this.menu=M_MAIN;this.line='';this.lastCr=false;
+  this.asking=null;this.askText='';this.sink=false;this.logs=[];
+  this.latched=[];this.cur=[];this.before=new Set();this.noted={};
+  this.outWant=0;this.outLatched=0;this.trip='';this.reason=reason;
+  this.light={found:false,ok:false,misses:0,since:0,lux:0,next:0,level:1,k:1};
+  this.blower={duty:0,boostUntil:0};this.lastTick=now();this.evalAt=0;this.evaluated=false;
+  this.flash=null;
+  safeState();B.outs=0;B.boostV=0;B.boostMode='dem';B.led=0x202020;
+  this.log(`PowerBoardApp 1.0.0 started, last reset: ${reason}`);
+  this.log(`Wi-Fi: access point "${apSsid()}", http://192.168.4.1/ or http://power-board.local/`);
+  if(S.bleOn)this.log(`Bluetooth: on as "${AP}"`);
+  this.out('\nPowerBoardApp 1.0.0 - press Enter for the menu\n');
+  this.out(this.webText());
+  this.sink=true;this.prompt();
+ },
+ ms(){return now()-this.t0;},
+ out(s){T.write(s.replace(/\r\n/g,'\n').replace(/\n/g,'\r\n'));},
+ prompt(){
+  if(this.asking)this.out(this.askText);else this.out('\n'+MENU_NAMES[this.menu]+'> ');
+  T.write(this.line);
+ },
+ log(text){
+  this.logs.push({ms:this.ms(),text});if(this.logs.length>40)this.logs.shift();
+  if(this.sink){this.out('\r\x1b[K[log] '+text+'\n');this.prompt();}
+ },
+ ask(q,fn){this.asking=fn;this.askText=q+' ';},
+ done(e){this.out(e?'error: '+e+'\n':'ok\n');},
+ problem(lv,text){
+  this.problems.push({boot:this.boots,ms:this.ms(),level:PB[lv],text});
+  if(this.problems.length>100)this.problems.shift();
+ },
+ async rx(c){
+  if(c==='\r'||c==='\n'){
+   if(c==='\n'&&this.lastCr){this.lastCr=false;return;}
+   this.lastCr=c==='\r';this.out('\n');
+   const l=this.line;this.line='';
+   await this.handleLine(l);this.prompt();
+  }else if(c==='\b'||c==='\x7f'){
+   this.lastCr=false;if(this.line){this.line=this.line.slice(0,-1);T.write('\b \b');}
+  }else if(c==='\x03'){
+   this.lastCr=false;this.asking=null;this.line='';this.out('^C\n');this.prompt();
+  }else if(c>=' '&&c<'\x7f'&&this.line.length<200){
+   this.lastCr=false;this.line+=c;T.write(c);
+  }
+ },
+ async handleLine(l){
+  l=l.trim();
+  if(this.asking){const fn=this.asking;this.asking=null;await fn(l);}
+  else if(!l)this.showMenu();
+  else if(!(await this.choose(l))&&!(await this.command(l)))
+   this.out('? unknown - type ? for the commands, m for the menu\n');
+ },
+
+ // -- texts, as the firmware writes them
+ webText(){
+  let s=`Access point "${apSsid()}"  http://192.168.4.1/  (0 connected)\n`;
+  s+='Name: http://power-board.local/\n';
+  if(S.staSsid)s+=`Network "${S.staSsid}": not joined\n`;
+  return s;
+ },
+ bleText(){return S.bleOn?`Bluetooth "${AP}": on, 0 connected, 0 paired\n`:'Bluetooth: off\n';},
+ level(){let l=0;for(const x of this.latched.concat(this.cur))l=Math.max(l,x.lv);return l;},
+ faultText(){
+  if(!this.latched.length&&!this.cur.length)return'no faults or warnings\n';
+  let s='';
+  for(const x of this.latched)s+=`  [${LV[x.lv]}, latched] ${x.text}\n`;
+  for(const x of this.cur)s+=`  [${LV[x.lv]}] ${x.text}\n`;
+  return s;
+ },
+ lightText(){
+  const L=this.light;
+  let s=!L.found?'no light sensor on J202':L.ok?fx(L.lux,L.lux<10?1:0)+' lx':'light sensor starting';
+  if(L.k<0.995)s+=`, eyes at ${Math.round(L.k*100)} % of their light`;
+  return s;
+ },
+ statusText(){
+  const led=['green','yellow','red','blinking red'],lv=this.level(),m=meas();
+  let s=`Health: ${LV[lv]} (LED ${led[lv]})\n`+this.faultText();
+  s+=`Board temperature: ${fx(B.tempC,1)} C  (warn ${fx(S.tempWarnC,0)}, critical ${fx(S.tempCritC,0)}, shutdown ${fx(S.tempShutdownC,0)})\n`;
+  s+=`ESP32 chip temperature: ${fx(B.chipC,1)} C  (warn ${fx(S.chipWarnC,0)}, motors off ${fx(S.chipCritC,0)})\n`;
+  s+=`5 V:  ${B.en[0]?'on ':'off'}  ${volts(m.v5)}  ${amps(m.i5)}  (warn ${amps(S.i5WarnMa)}, critical ${amps(S.i5CritMa)})\n`;
+  s+=`12 V: ${B.en[1]?'on ':'off'}  ${volts(m.v12)}  ${amps(m.i12)}  set ${volts(S.v12Mv)}  (warn ${amps(S.i12WarnMa)}, critical ${amps(S.i12CritMa)})\n`;
+  s+=`36 V: ${B.en[2]?'on ':'off'}  set ${S.v36V?S.v36V+' V':'36 V (resistor)'}${good[2]()?'  '+boostState():''}\n`;
+  s+=`36 V input (VBUS): ${volts(m.vin)}  ${amps(m.iin)}  average ${amps(m.iin)}  (warn ${amps(S.i36WarnMa)}, critical ${amps(S.i36CritMa)})\n`;
+  s+='Outputs:\n';
+  for(let i=0;i<8;i++)
+   s+=`  ${i+1} ${CONN[i]} ${S.outName[i]}: ${B.outs>>i&1?'ON':this.outWant>>i&1?'waiting':'off'}${this.outLatched>>i&1?'  FAULT':''}\n`;
+  s+=`Blower: ${fx(this.blower.duty,0)} %, ${Math.round(this.blower.duty*130)} rpm, ${S.blowerAuto?'auto':'manual'}\n`;
+  s+=`Eyes: ${S.eyesOn?'on':'off'}, ${S.eyeBrightness} %, ${S.eyeEffect} at speed ${S.eyeSpeed}, pixels`;
+  S.eyeLeds.forEach((p,i)=>s+=` ${p}=${hexColor(S.eyeColor[i])}`);
+  s+=`\nAmbient light: ${this.lightText()}${S.lightOn?'':', dimming off'}\n`;
+  return s;
+ },
+ pdText(){
+  const c=B.pd,s=SRC[B.src];
+  let t=`VBUS ${volts(c.vbusMv)}, switch ${sw()?'on':'off'}, ${c.pd?'PD contract':'Type-C only'}\n`;
+  if(c.pd)t+=`Contract: ${volts(c.mv)} ${amps(c.ma)} (${fx(c.mv*c.ma/1e6,1)} W), ${c.pdo.text}\n`;
+  else t+=`Type-C current: ${amps(c.rp)}\n`;
+  t+=`PD rev 3.0, partner ${s.pdos.length?'PD 3.0':'PD 2.0'}, plug CC1\n`;
+  s.pdos.forEach((p,i)=>t+=`  PDO ${i+1}: ${p.text}\n`);
+  if(!s.pdos.length)t+='  (no source PDOs seen yet)\n';
+  t+=`Requested at power-up: ${S.pdRequestMv?volts(S.pdRequestMv):'SW101 setting'}\n`;
+  return t;
+ },
+ safetyText(){
+  let s='Last reset: '+this.reason;
+  s+='\nULP safety monitor: running, 96 of 112 words, trips after 1500 ms without a heartbeat or 3 TMP102 alerts in a row\n';
+  s+='Task watchdog: 5000 ms; RTC watchdog: about 10000 ms\n';
+  if(this.trip)s+='TRIPPED: '+this.trip+'\n';
+  return s;
+ },
+ fwText(){return`Primary (running): app0  PowerBoardApp 1.0.0, built ${BUILT}  confirmed\nBackup: app1  empty\n`;},
+ logText(n){
+  return this.logs.slice(-n).map(e=>`${String(Math.floor(e.ms/1000)).padStart(7)}.${Math.floor(e.ms%1000/100)} ${e.text}\n`).join('');
+ },
+ problemsText(){
+  let s=`Problem log (start ${this.boots} now, kept in flash)\n`;
+  const when=p=>{const t=Math.floor(p.ms/1000);
+   return`start ${p.boot} +${Math.floor(t/3600)}:${String(Math.floor(t/60)%60).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;};
+  for(const p of this.problems.slice(-20))s+=`  ${when(p)}  ${p.level}  ${p.text}\n`;
+  if(!this.problems.length)s+='  none\n';
+  return s;
+ },
+ scriptsText(){
+  let s='Expressions. Buttons on J205:';
+  B.btn.forEach((d,i)=>s+=`  ${i+1}${d?' PRESSED':' up'}`);
+  s+='\n';
+  SCRIPTS.forEach((x,i)=>{if(x)s+=`  ${i+1} ${x.name.padEnd(19)} ${x.button?'button '+x.button:'no button'}\n`;});
+  return s;
+ },
+
+ // -- menus (console.cpp showMenu)
+ showMenu(){
+  const o=s=>this.out(s);
+  switch(this.menu){
+  case M_MAIN:
+   o('\nPower board 1.0.0 - type a number, or ? for commands\n'+
+     '  1 Status                 6 Case blower\n'+
+     '  2 Outputs (fans, motors) 7 USB-C power (PD)\n'+
+     '  3 Rails and voltages     8 Wi-Fi and Bluetooth\n'+
+     '  4 Limits                 9 Faults, safety and log\n'+
+     '  5 Eyes and LEDs          0 System and firmware\n'+
+     '  e Expressions (scripts started by the buttons on J205)\n');break;
+  case M_STATUS:o('\n'+this.statusText());this.menu=M_MAIN;break;
+  case M_OUT:{
+   o('\nOutputs (* = on)\n');
+   for(let i=0;i<8;i++)
+    o(`  ${i+1}${B.outs>>i&1?' * ':this.outWant>>i&1?' ~ ':'   '}J${501+i} ${S.outName[i]}${i<4?'  (fan, 12 V)':'  (motor, 36 V)'}\n`);
+   o('  1-8 switch that output on/off\n'+
+     '  a fans on    s fans off    d motors on    f motors off\n'+
+     '  x everything off    n rename an output    b back\n');break;}
+  case M_RAIL:
+   o('\nRails\n'+
+     `  1 5 V rail on/off   (now ${onOff(B.en[0])})\n`+
+     `  2 12 V rail on/off  (now ${onOff(B.en[1])}, set ${fx(S.v12Mv/1000,2)} V)\n`+
+     `  3 36 V rail on/off  (now ${onOff(B.en[2])}, set ${S.v36V?S.v36V+' V':'36 V by resistor'})\n`+
+     '  4 set the 12 V rail voltage (6-12 V)\n'+
+     '  5 set the 36 V rail voltage (6-36 V, 0 = resistor)\n  b back\n');break;
+  case M_LIMIT:
+   o('\nLimits\n'+
+     `  1 12 V current warning     ${S.i12WarnMa} mA\n`+
+     `  2 12 V current, rail off   ${S.i12CritMa} mA (max 1950)\n`+
+     `  3 5 V current warning      ${S.i5WarnMa} mA\n`+
+     `  4 5 V current, rail off    ${S.i5CritMa} mA (max 3700)\n`+
+     `  5 temperature warning      ${degText(S.tempWarnC)}\n`+
+     `  6 temperature, motors off  ${degText(S.tempCritC)}\n`+
+     `  7 temperature, all off     ${degText(S.tempShutdownC)}\n`+
+     `  8 36 V input warning       ${S.i36WarnMa} mA\n`+
+     `  9 36 V input, rail off     ${S.i36CritMa} mA (max 6000)\n`+
+     ` 10 ESP32 chip warning       ${degText(S.chipWarnC)}\n`+
+     ` 11 ESP32 chip, motors off   ${degText(S.chipCritC)}\n  b back\n`);break;
+  case M_EYES:
+   o('\nEyes and LEDs\n'+
+     `  1 eyes on/off          (${onOff(S.eyesOn)})\n`+
+     `  2 eye brightness       (${S.eyeBrightness} %)\n`+
+     `  3 colour of all eyes   (${S.eyeColor.map(hexColor).join(' ')})\n`+
+     '  4 colour of one eye\n'+
+     `  5 eye LED pixels       (${S.eyeLeds.join(',')})\n`+
+     `  6 status LED pixels    (${S.statusLeds.join(',')})\n`+
+     `  7 status LED brightness (${S.statusBrightness} %)\n`+
+     `  8 effect                (${S.eyeEffect})\n`+
+     `  9 effect speed 1-100    (${S.eyeSpeed})\n`+
+     '  r random colours, the same    R random colours, one for each eye\n'+
+     `  a dim in low light      (${onOff(S.lightOn)}; ${this.lightText()})\n`+
+     `  d dimming: dark at ${S.lightDarkLux} lx and below, eyes at ${S.lightDarkPct} %; full from ${S.lightBrightLux} lx\n`+
+     `  l status LEDs dim too   (${onOff(S.lightStatus)})\n`+
+     '  Pixel 0 is D201 on the board; the eye chain on J203 starts at 1.\n'+
+     '  b back\n');break;
+  case M_BLOWER:
+   o('\nCase blower\n'+
+     `  1 automatic/manual     (${S.blowerAuto?'automatic':'manual'})\n`+
+     `  2 manual speed         (${S.blowerDutyPct} %)\n`+
+     `  3 off/start/full temperatures (${fx(S.blowerOffC,0)}/${fx(S.blowerStartC,0)}/${fx(S.blowerFullC,0)} C)\n`+
+     `  4 slowest/fastest      (${S.blowerMinPct}/${S.blowerMaxPct} %)\n`+
+     `  5 full speed when a motor starts (${onOff(S.blowerBoost)})\n  b back\n`);break;
+  case M_PD:o('\n'+this.pdText()+'  1 refresh    2 ask for another voltage    b back\n');break;
+  case M_WIFI:
+   o('\nWi-Fi and Bluetooth\n'+this.webText()+this.bleText()+
+     '  1 access point name\n  2 access point password\n'+
+     '  3 also join a network (name and password)\n'+
+     '  4 firmware update password\n  5 show the passwords\n'+
+     `  6 restart Wi-Fi\n  7 Bluetooth on/off (${onOff(S.bleOn)})\n`+
+     '  8 Bluetooth passkey\n  9 forget every paired phone\n  b back\n');break;
+  case M_FAULT:
+   o('\nFaults and warnings\n'+this.faultText()+this.safetyText()+
+     '  1 clear faults    2 show the log    3 EMERGENCY STOP\n'+
+     '  4 problem log (kept in flash)    5 clear the problem log    b back\n');break;
+  case M_SYSTEM:
+   o('\nSystem and firmware\n'+this.fwText()+
+     `Uptime ${Math.floor(this.ms()/1000)} s, free memory 214316 bytes\n`+
+     '  1 save the settings now   2 restart\n'+
+     '  3 confirm the running firmware   4 start the backup firmware\n'+
+     `  5 restore outputs at power-up (${onOff(S.restoreOnBoot)})\n`+
+     '  6 status as JSON   7 settings as JSON\n'+
+     '  9 factory reset (all settings)   b back\n');break;
+  }
+ },
+ askNum(q,a,b){
+  this.ask(q,s=>{const v=Number(s);
+   if(!s||isNaN(v))return this.out('not changed\n');
+   this.patch({[a]:{[b]:v}});});
+ },
+ askList(q,a,b){
+  this.ask(q,s=>{if(!s)return this.out('not changed\n');
+   const l=s.split(/[ ,]+/).filter(x=>x).map(x=>parseInt(x)||0);
+   this.patch({[a]:{[b]:l}});});
+ },
+ eyes(d){this.done(this.applyEyes(d));},
+ async choose(c){
+  if(c==='b'&&this.menu!==M_MAIN){this.menu=M_MAIN;this.showMenu();return true;}
+  if(this.menu===M_MAIN&&(c==='e'||c==='E')){
+   this.out('\n'+this.scriptsText()+'  expr show|run|stop|delete <n>, expr edit <n|new>, expr button <n> <0-4>\n');
+   return true;}
+  if(this.menu===M_MAIN){
+   if(!/^[0-9]$/.test(c))return false;
+   this.menu=[M_SYSTEM,M_STATUS,M_OUT,M_RAIL,M_LIMIT,M_EYES,M_BLOWER,M_PD,M_WIFI,M_FAULT][+c];
+   this.showMenu();return true;}
+  const m=this.menu;
+  if(m===M_OUT){
+   const n=parseInt(c);
+   if(n>=1&&n<=8&&c===String(n))this.done(this.setOutput(n-1,!(this.outWant>>(n-1)&1)));
+   else if(c==='a')this.done(this.setGroup(0x0F,true));
+   else if(c==='s')this.done(this.setGroup(0x0F,false));
+   else if(c==='d')this.done(this.setGroup(0xF0,true));
+   else if(c==='f')this.done(this.setGroup(0xF0,false));
+   else if(c==='x')this.done(this.allOff());
+   else if(c==='n')this.ask('Output number (1-8):',s=>{const i=parseInt(s);
+    if(!(i>=1&&i<=8))return this.out('not changed\n');
+    this.ask('New name (up to 19 characters):',name=>{
+     if(!name)return this.out('not changed\n');
+     const a=S.outName.slice();a[i-1]=name;this.patch({outputs:{names:a}});});});
+   else return false;
+   return true;}
+  if(m===M_RAIL){
+   if(c==='1'||c==='2'||c==='3'){const r=+c-1;this.done(this.setRail(r,!B.en[r]));}
+   else if(c==='4')this.ask('12 V rail voltage in volts:',s=>{const v=Number(s);
+    if(s&&!isNaN(v))this.done(this.set12(Math.round(v*1000)));else this.out('not changed\n');});
+   else if(c==='5')this.ask('36 V rail voltage in volts (0 = resistor setting):',s=>{const v=Number(s);
+    if(s&&!isNaN(v))this.done(this.set36(Math.trunc(v)));else this.out('not changed\n');});
+   else return false;
+   return true;}
+  if(m===M_LIMIT){
+   const key=['i12WarnMa','i12CritMa','i5WarnMa','i5CritMa','tempWarnC','tempCritC',
+    'tempShutdownC','i36WarnMa','i36CritMa','chipWarnC','chipCritC'];
+   const n=parseInt(c);
+   if(!(n>=1&&n<=11)||c!==String(n))return false;
+   const ma=n<=4||n===8||n===9;
+   this.askNum(ma?'New value in mA:':'New value in degrees C:','limits',key[n-1]);
+   return true;}
+  if(m===M_EYES){
+   if(c==='1')this.eyes({on:!S.eyesOn});
+   else if(c==='2')this.ask('Brightness 0-100 %:',s=>{const v=Number(s);
+    if(!s||isNaN(v))return this.out('not changed\n');this.patch({eyes:{brightness:v}});});
+   else if(c==='8')this.ask('Effect (steady, throb, blink, rainbow, flicker, fire):',s=>this.eyes({effect:s}));
+   else if(c==='9')this.ask('Speed 1 (slow) - 100 (fast):',s=>{const v=Number(s);
+    if(!s||isNaN(v))return this.out('not changed\n');this.patch({eyes:{speed:v}});});
+   else if(c==='r'||c==='R')this.eyes({random:c==='R'?'each':'same'});
+   else if(c==='3')this.ask('Colour as #rrggbb (e.g. #00a0ff):',s=>this.eyes({color:s.startsWith('#')?s:'#'+s}));
+   else if(c==='4')this.ask('Eye number (1, 2, ...):',s=>{const i=parseInt(s);
+    if(!(i>=1&&i<=S.eyeLeds.length))return this.out('no such eye\n');
+    this.ask('Colour as #rrggbb:',col=>{
+     const a=S.eyeColor.map(hexColor);a[i-1]=col.startsWith('#')?col:'#'+col;
+     this.eyes({colors:a});});});
+   else if(c==='5')this.askList('Eye pixels, e.g. 1,2 (or 2,3 with a second status LED):','leds','eyes');
+   else if(c==='6')this.askList('Status LED pixels, e.g. 0 or 0,1:','leds','status');
+   else if(c==='7')this.askNum('Status LED brightness 0-100 %:','leds','statusBrightness');
+   else if(c==='a')this.patch({ambient:{on:!S.lightOn}});
+   else if(c==='l')this.patch({ambient:{statusLeds:!S.lightStatus}});
+   else if(c==='d')this.ask('Dark at or below (lx), full light from (lx), eye light in the dark (%), e.g. 5 200 25:',s=>{
+    const v=s.split(/\s+/).map(x=>parseInt(x));
+    if(v.length<3||v.slice(0,3).some(isNaN))return this.out('not changed\n');
+    this.patch({ambient:{darkLux:v[0],brightLux:v[1],darkPct:v[2]}});});
+   else return false;
+   return true;}
+  if(m===M_BLOWER){
+   if(c==='1')this.patch({blower:{auto:!S.blowerAuto}});
+   else if(c==='2')this.askNum('Manual speed 0-100 %:','blower','dutyPct');
+   else if(c==='3')this.ask('Off below, start at, full at (C), e.g. 35 40 55:',s=>{
+    const v=s.split(/\s+/).map(Number);
+    if(v.length<3||v.slice(0,3).some(isNaN))return this.out('not changed\n');
+    this.patch({blower:{offC:v[0],startC:v[1],fullC:v[2]}});});
+   else if(c==='4')this.ask('Slowest and fastest %, e.g. 25 100:',s=>{
+    const v=s.split(/\s+/).map(x=>parseInt(x));
+    if(v.length<2||v.slice(0,2).some(isNaN))return this.out('not changed\n');
+    this.patch({blower:{minPct:v[0],maxPct:v[1]}});});
+   else if(c==='5')this.patch({blower:{boostWithMotors:!S.blowerBoost}});
+   else return false;
+   return true;}
+  if(m===M_PD){
+   if(c==='1')this.showMenu();
+   else if(c==='2')this.ask('Voltage: 5, 9, 12, 15 or 20 (0 = back to the SW101 setting):',s=>{
+    const v=parseInt(s)||0;
+    if(!s)return this.out('not changed\n');
+    this.ask('Keep it after a restart? (y/n)',async k=>{
+     this.out('Every output goes off for a few seconds...\n');
+     this.done(await this.pdRequest(v*1000,k.startsWith('y')));});});
+   else return false;
+   return true;}
+  if(m===M_WIFI){
+   if(c==='1')this.ask(`Access point name (empty = the default ${AP}):`,s=>this.patch({wifi:{apSsid:s}}));
+   else if(c==='2')this.ask('Access point password (8-63 characters):',s=>{
+    if(!s)return this.out('not changed\n');this.patch({wifi:{apPassword:s}});});
+   else if(c==='3')this.ask("Network name (empty = don't join any):",ssid=>{
+    if(!ssid)return this.patch({wifi:{staSsid:''}});
+    this.ask('Its password (empty for an open network):',p=>this.patch({wifi:{staSsid:ssid,staPassword:p}}));});
+   else if(c==='4')this.ask('Firmware update password (8 or more characters):',s=>{
+    if(!s)return this.out('not changed\n');this.patch({wifi:{otaPassword:s}});});
+   else if(c==='5')this.out(`Access point "${apSsid()}" password: ${S.apPass}\nUpdate login: admin / ${S.otaPass}`+
+    (S.staSsid?`\nNetwork "${S.staSsid}" password: ${S.staPass}`:'')+`\nBluetooth passkey: ${S.blePasskey}\n`);
+   else if(c==='6'){this.log('Wi-Fi: restarting with the new settings');this.out('ok\n');}
+   else if(c==='7')this.patch({ble:{on:!S.bleOn}});
+   else if(c==='8')this.ask('Bluetooth passkey (6 digits; paired phones must pair again):',s=>{
+    if(!s)return this.out('not changed\n');this.patch({ble:{passkey:s}});});
+   else if(c==='9'){this.log('Bluetooth: every paired phone forgotten');this.out('ok\n');}
+   else return false;
+   return true;}
+  if(m===M_FAULT){
+   if(c==='1'){this.clearFaults();this.out('faults cleared\n'+this.faultText());}
+   else if(c==='2')this.out(this.logText(30));
+   else if(c==='3'){this.estop();this.out('EMERGENCY STOP: everything off. Clear faults (1) to use it again.\n');}
+   else if(c==='4')this.out(this.problemsText());
+   else if(c==='5')this.askClearProblems();
+   else return false;
+   return true;}
+  if(m===M_SYSTEM){
+   if(c==='1')this.out('saved\n');
+   else if(c==='2'){this.out('restarting...\n');setTimeout(()=>restart('software restart'),300);}
+   else if(c==='3')this.done('');
+   else if(c==='4')this.ask('Start the backup firmware now? (yes/no)',s=>{
+    if(s==='yes')note('the backup slot is empty here: firmware slots aren\'t emulated');
+    else this.out('not changed\n');});
+   else if(c==='5')this.patch({outputs:{restoreOnBoot:!S.restoreOnBoot}});
+   else if(c==='6'||c==='7')note('the JSON isn\'t emulated: see "JSON API" in PowerBoardApp/README.md');
+   else if(c==='9')this.ask('Type "factory" to erase every setting (Wi-Fi too):',s=>{
+    if(s!=='factory')return this.out('not changed\n');
+    S=JSON.parse(JSON.stringify(DEFAULTS));
+    this.out('settings erased; restarting\n');setTimeout(()=>restart('software restart'),300);});
+   else return false;
+   return true;}
+  return false;
+ },
+ askClearProblems(){
+  this.ask("Clear the problem log in flash? It can't be undone. (yes/no)",s=>{
+   if(s!=='yes')return this.out('not changed\n');
+   this.problems=[];this.log('problem log cleared');this.out('problem log cleared\n');});
+ },
+ help(){
+  this.out('\nCommands (any menu):\n'+
+   '  m                   main menu        s, status     status\n'+
+   '  out <1-8> on|off    one output       fans on|off   motors on|off\n'+
+   '  alloff              everything off   estop         emergency stop\n'+
+   '  rail <5|12|36> on|off                v12 <volts>   v36 <volts, 0=resistor>\n'+
+   '  eyes on|off         eyes #rrggbb     eyes bright <0-100>\n'+
+   '  eyes effect <steady|throb|blink|rainbow|flicker|fire>   eyes speed <1-100>\n'+
+   '  eyes random [each]  new random colours, the same or one for each eye\n'+
+   '  eyes auto on|off    dim the eyes in low light (light sensor on J202)\n'+
+   '  expr                expressions (button scripts) and the J205 buttons\n'+
+   '  expr show|run|stop|delete <n>      expr stop = stop all\n'+
+   '  expr edit <n|new>   type or paste a script; a line with only . ends it\n'+
+   '  expr button <n> <0-4>              the button that starts it (0 = none)\n'+
+   '  ap name <name>      ap pass <password>   (Wi-Fi access point)\n'+
+   '  ble on|off          ble passkey <6 digits>    ble forget (paired phones)\n'+
+   '  clear               clear faults     log           event log\n'+
+   '  problems            problem log (kept in flash)    problems clear\n'+
+   '  pd <0|5|9|12|15|20> ask the charger for a voltage (0 = SW101)\n'+
+   '  fw                  firmware slots   confirm       confirm firmware\n'+
+   '  json status|config|info|log|firmware    show as JSON\n'+
+   '  json {...}          change settings (same JSON as POST /api/v1/config)\n'+
+   '  save                save settings    reboot        restart\n');
+ },
+ async command(l){
+  const s1=l.indexOf(' ');let a=s1<0?l:l.slice(0,s1);
+  const rest=s1<0?'':l.slice(s1+1).trim(),s2=rest.indexOf(' ');
+  const b=s2<0?rest:rest.slice(0,s2),c=s2<0?'':rest.slice(s2+1).trim();
+  a=a.toLowerCase();
+  if(a==='?'||a==='help')this.help();
+  else if(a==='m'||a==='menu'){this.menu=M_MAIN;this.showMenu();}
+  else if(a==='s'||a==='status')this.out(this.statusText());
+  else if(a==='out'&&parseInt(b)>=1&&(c==='on'||c==='off'))this.done(this.setOutput(parseInt(b)-1,c==='on'));
+  else if((a==='fans'||a==='motors')&&(b==='on'||b==='off'))this.done(this.setGroup(a==='fans'?0x0F:0xF0,b==='on'));
+  else if(a==='alloff')this.done(this.allOff());
+  else if(a==='expr'||a==='expressions')this.expr(b,c);
+  else if(a==='estop'){this.estop();this.out('EMERGENCY STOP: everything off until faults are cleared\n');}
+  else if(a==='rail'&&(c==='on'||c==='off')){
+   const r=b==='5'?0:b==='12'?1:b==='36'?2:-1;
+   if(r<0)this.out('rail 5, 12 or 36\n');else this.done(this.setRail(r,c==='on'));}
+  else if(a==='v12'&&b)this.done(this.set12(Math.round(parseFloat(b)*1000)||0));
+  else if(a==='v36'&&b)this.done(this.set36(parseInt(b)||0));
+  else if(a==='eyes'&&b==='auto'&&(c==='on'||c==='off'))this.patch({ambient:{on:c==='on'}});
+  else if(a==='eyes'&&b){
+   const d={};
+   if(b==='on'||b==='off')d.on=b==='on';
+   else if(b==='bright')d.brightness=parseInt(c)||0;
+   else if(b==='effect')d.effect=c;
+   else if(b==='speed')d.speed=parseInt(c)||0;
+   else if(b==='random')d.random=c==='each'?'each':'same';
+   else d.color=b.startsWith('#')?b:'#'+b;
+   this.eyes(d);}
+  else if(a==='ap'&&b==='name')this.patch({wifi:{apSsid:c}});
+  else if(a==='ap'&&b==='pass'&&c)this.patch({wifi:{apPassword:c}});
+  else if(a==='ble'&&(b==='on'||b==='off'))this.patch({ble:{on:b==='on'}});
+  else if(a==='ble'&&b==='passkey'&&c)this.patch({ble:{passkey:c}});
+  else if(a==='ble'&&b==='forget'){this.log('Bluetooth: every paired phone forgotten');this.out('ok\n');}
+  else if(a==='clear'){this.clearFaults();this.out('faults cleared\n');}
+  else if(a==='log')this.out(this.logText(30));
+  else if(a==='problems'&&b==='clear')this.askClearProblems();
+  else if(a==='problems')this.out(this.problemsText());
+  else if(a==='pd'&&b)this.done(await this.pdRequest((parseInt(b)||0)*1000,false));
+  else if(a==='fw')this.out(this.fwText());
+  else if(a==='confirm')this.done('');
+  else if(a==='json'&&rest.startsWith('{')){
+   let d;try{d=JSON.parse(rest);}catch(e){return this.out('bad JSON: InvalidInput\n'),true;}
+   this.patch(d);}
+  else if(a==='json'){
+   if(b==='config')this.out(JSON.stringify(this.configJson(),null,2)+'\n');
+   else if(['status','info','log','firmware'].includes(b))note(`"json ${b}" isn't emulated: see "JSON API" in PowerBoardApp/README.md`);
+   else this.out('json status|config|info|log|firmware, or json {...}\n');}
+  else if(a==='save')this.out('saved\n');
+  else if(a==='reboot'||a==='restart'){this.out('restarting...\n');setTimeout(()=>restart('software restart'),300);}
+  else return false;
+  return true;
+ },
+ expr(b,c){
+  b=b.toLowerCase();const n=parseInt(c)||0,x=SCRIPTS[n-1];
+  if(!b||b==='list')this.out(this.scriptsText());
+  else if(b==='show'){if(x)note('the script text isn\'t in the emulator: see "Expressions" in PowerBoardApp/README.md');
+   else this.out(`no expression ${c}\n`);}
+  else if(b==='run'){this.done(x?'':`no expression ${n}`);if(x)note('expressions don\'t run in the emulator');}
+  else if(b==='stop')this.done('');
+  else if(b==='delete'){this.done(x?'':`no expression ${n}`);if(x)SCRIPTS[n-1]=null;}
+  else if(b==='edit')note('editing isn\'t emulated');
+  else if(b==='button'){const sp=c.indexOf(' ');
+   if(sp<0||!x)return this.out('expr button <n> <0-4>\n');
+   const k=parseInt(c.slice(sp+1))||0;
+   if(k<0||k>4)return this.done('button: 0 (none) or 1-4');
+   x.button=k;this.done('');}
+  else this.out('expr [list|show|run|stop|edit|button|delete]\n');
+ },
+
+ // -- actions (app.cpp)
+ setRail(r,on){
+  if(on===B.en[r])return'';
+  if(!on){
+   if(r===1){this.outWant=0;}else if(r===2)this.outWant&=~0xF0;
+   B.en[r]=false;this.log(`${RAILN[r]} rail off`);return'';
+  }
+  if(r===0&&this.trip)return'5 V is held off by a fault: clear faults first';
+  if(r===2&&B.tempC>=S.tempCritC)return`board too hot for the motors (${fx(B.tempC,1)} C)`;
+  if(r===2&&B.chipC>=S.chipCritC)return`ESP32 chip too hot for the motors (${fx(B.chipC,1)} C)`;
+  if(r===1&&B.tempC>=S.tempShutdownC)return`board too hot (${fx(B.tempC,1)} C)`;
+  if(r&&(!sw()||(r===2&&B.fault==='boost'))){
+   this.problem(1,`${RAILN[r]} rail: converter not answering`);
+   this.log(`${RAILN[r]} rail: converter not answering`);
+   return`${RAILN[r]} converter not answering`;
+  }
+  B.en[r]=true;if(r===1)B.v12=S.v12Mv;if(r===2)B.boostV=S.v36V;
+  this.log(`${RAILN[r]} rail on`);return'';
+ },
+ setOutput(i,on){
+  const bit=1<<i;
+  if(!on){this.outWant&=~bit;return'';}
+  if(this.outLatched&bit)return`${CONN[i]} was switched off by a fault: clear faults first`;
+  let e=this.setRail(1,true);if(e)return e;
+  if(bit&0xF0){e=this.setRail(2,true);if(e)return e;
+   if(S.blowerBoost)this.blower.boostUntil=now()+30000;}
+  if(!(this.outWant&bit))this.log(`${CONN[i]} (${S.outName[i]}) on`);
+  this.outWant|=bit;return'';
+ },
+ setGroup(mask,on){
+  for(let i=0;i<8;i++)if(mask>>i&1){const e=this.setOutput(i,on);if(e&&on)return e;}
+  return'';
+ },
+ allOff(){this.outWant=0;B.en[1]=false;B.en[2]=false;this.log('all off');return'';},
+ set12(mv){
+  if(!(mv>=6000&&mv<=12000))return'12 V rail: 6000..12000 mV';
+  if(B.en[1]&&!sw())return'12 V converter not answering';
+  S.v12Mv=mv;if(B.en[1])B.v12=mv;return'';
+ },
+ set36(v){
+  if(v&&(v<6||v>36))return'36 V rail: 0 (resistor setting) or 6..36 V';
+  S.v36V=v;if(B.en[2])B.boostV=v;return'';
+ },
+ latch(lv,text){
+  const x=this.latched.find(y=>y.text===text);
+  if(x){if(lv>x.lv)x.lv=lv;return;}
+  if(this.latched.length<8)this.latched.push({lv,text});
+  this.problem(lv===1?0:lv,text);
+  this.log(`${lv===3?'SHORT':'FAULT'}: ${text}`);
+ },
+ tripRail(r,lv,text){
+  if(r===1)this.outWant=0;else this.outWant&=~0xF0;
+  B.en[r]=false;this.latch(lv,text);
+ },
+ estop(){
+  this.outWant=0;B.outs=0;B.en=[false,false,false];
+  this.trip='emergency stop';this.latch(2,'emergency stop: power cut');
+ },
+ clearFaults(){
+  this.latched=[];this.outLatched=0;
+  if(this.trip){this.trip='';B.en[0]=true;}
+  this.log('faults cleared');
+ },
+ async pdRequest(mv,save){
+  if(mv&&![5000,9000,12000,15000,20000].includes(mv))
+   return'PD voltage: 0 (SW101 setting), 5000, 9000, 12000, 15000 or 20000';
+  const was12=B.en[1],was36=B.en[2],g=gen;
+  B.outs=0;B.en=[false,false,false];
+  await w(600,g);
+  let msg='';
+  if(mv&&!offeredMa(mv))msg=`the charger doesn't offer ${mv/1000} V`;
+  else{B.pdReq=mv;negotiate();if(!(B.pd.pd&&(!mv||B.pd.mv===mv)))msg='no new contract';}
+  await w(400,g);
+  B.en[0]=true;
+  if(was12)this.setRail(1,true);
+  if(was36)this.setRail(2,true);
+  const v=mv?String(mv/1000):'default';
+  if(!msg){this.log(`USB-PD request ${v} V: done`);if(save)S.pdRequestMv=mv;}
+  else{this.problem(1,`USB-PD request ${v} V: ${msg}`);this.log(`USB-PD request ${v} V: ${msg}`);}
+  return msg;
+ },
+
+ // -- settings (appApplyConfig, appApplyEyes)
+ applyEyes(d){
+  let err='';const bad=(k,why)=>{err+=(err?'; ':'')+k+': '+why;};
+  const n=JSON.parse(JSON.stringify(S));
+  eyesInto(n,d,bad);
+  if(!err)S=n;
+  return err;
+ },
+ patch(d){
+  const r=this.applyConfig(d);
+  if(r.err)return this.out('error: '+r.err+'\n');
+  this.out('ok\n');
+  if(r.wifi){this.out('Wi-Fi restarts with the new settings.\n');
+   this.log('Wi-Fi: restarting with the new settings');}
+ },
+ applyConfig(d){
+  let err='';const bad=(k,why)=>{err+=(err?'; ':'')+k+': '+why;};
+  const n=JSON.parse(JSON.stringify(S)),int=v=>Math.trunc(v);
+  if(typeof d!=='object'||d===null||Array.isArray(d))return{err:'body: must be a JSON object'};
+  const l=d.limits||{};
+  for(const[k,lo,hi]of[['i12WarnMa',100,1950],['i12CritMa',100,1950],['i5WarnMa',100,3700],
+   ['i5CritMa',100,3700],['i36WarnMa',100,6000],['i36CritMa',100,6000]])
+   num(l[k],'limits.'+k,v=>n[k]=int(v),lo,hi,bad);
+  for(const k of['tempWarnC','tempCritC','tempShutdownC'])num(l[k],'limits.'+k,v=>n[k]=v,30,100,bad);
+  for(const k of['chipWarnC','chipCritC'])num(l[k],'limits.'+k,v=>n[k]=v,40,100,bad);
+  if(n.i12WarnMa>=n.i12CritMa)bad('limits','12 V warning must be below critical');
+  if(n.i5WarnMa>=n.i5CritMa)bad('limits','5 V warning must be below critical');
+  if(n.i36WarnMa>=n.i36CritMa)bad('limits','36 V input warning must be below critical');
+  if(!(n.tempWarnC<n.tempCritC&&n.tempCritC<=n.tempShutdownC))
+   bad('limits','temperatures must be warning < critical <= shutdown');
+  if(n.chipWarnC>=n.chipCritC)bad('limits','ESP32 chip warning must be below motors off');
+  const b=d.blower||{};
+  if(b.auto!==undefined)n.blowerAuto=!!b.auto;
+  num(b.dutyPct,'blower.dutyPct',v=>n.blowerDutyPct=int(v),0,100,bad);
+  num(b.offC,'blower.offC',v=>n.blowerOffC=v,0,100,bad);
+  num(b.startC,'blower.startC',v=>n.blowerStartC=v,0,100,bad);
+  num(b.fullC,'blower.fullC',v=>n.blowerFullC=v,0,100,bad);
+  num(b.minPct,'blower.minPct',v=>n.blowerMinPct=int(v),0,100,bad);
+  num(b.maxPct,'blower.maxPct',v=>n.blowerMaxPct=int(v),10,100,bad);
+  if(b.boostWithMotors!==undefined)n.blowerBoost=!!b.boostWithMotors;
+  if(n.blowerMinPct>n.blowerMaxPct)bad('blower','minPct must be <= maxPct');
+  if(!(n.blowerOffC<=n.blowerStartC&&n.blowerStartC<n.blowerFullC))
+   bad('blower','temperatures must be off <= start < full');
+  const le=d.leds||{};
+  num(le.statusBrightness,'leds.statusBrightness',v=>n.statusBrightness=int(v),0,100,bad);
+  for(const[k,f]of[['status','statusLeds'],['eyes','eyeLeds']])if(le[k]!==undefined){
+   const a=le[k];
+   if(!Array.isArray(a)||a.length<1||a.length>4||a.some(x=>!(x>=0&&x<=15)))
+    bad('leds.'+k,'1-4 pixel numbers 0..15');else n[f]=a.map(int);}
+  if(n.statusLeds.some(p=>n.eyeLeds.includes(p)))bad('leds',"a pixel can't be both a status LED and an eye");
+  while(n.eyeColor.length<n.eyeLeds.length)n.eyeColor.push(n.eyeColor[0]);
+  n.eyeColor.length=n.eyeLeds.length;
+  const am=d.ambient||{};
+  if(am.on!==undefined)n.lightOn=!!am.on;
+  if(am.statusLeds!==undefined)n.lightStatus=!!am.statusLeds;
+  num(am.darkLux,'ambient.darkLux',v=>n.lightDarkLux=int(v),1,1999,bad);
+  num(am.brightLux,'ambient.brightLux',v=>n.lightBrightLux=int(v),2,2000,bad);
+  num(am.darkPct,'ambient.darkPct',v=>n.lightDarkPct=int(v),0,100,bad);
+  if(n.lightDarkLux>=n.lightBrightLux)bad('ambient','darkLux must be below brightLux');
+  const wf=d.wifi||{};
+  text(wf.apSsid,'wifi.apSsid',v=>n.apSsid=v,1,33,true,bad);
+  text(wf.apPassword,'wifi.apPassword',v=>n.apPass=v,8,64,false,bad);
+  text(wf.staSsid,'wifi.staSsid',v=>n.staSsid=v,0,33,true,bad);
+  text(wf.staPassword,'wifi.staPassword',v=>n.staPass=v,0,64,true,bad);
+  text(wf.otaPassword,'wifi.otaPassword',v=>n.otaPass=v,8,33,false,bad);
+  const bl=d.ble||{};
+  if(bl.on!==undefined)n.bleOn=!!bl.on;
+  if(bl.passkey!==undefined){
+   if(typeof bl.passkey!=='string'||!/^\d{6}$/.test(bl.passkey))bad('ble.passkey','must be 6 digits, as a string');
+   else n.blePasskey=bl.passkey;}
+  const o=d.outputs||{};
+  if(o.names!==undefined){
+   if(!Array.isArray(o.names)||o.names.length>8||o.names.some(x=>typeof x!=='string'))
+    bad('outputs.names','must be a list of up to 8 strings');
+   else o.names.forEach((x,i)=>n.outName[i]=x.slice(0,19));}
+  if(o.restoreOnBoot!==undefined)n.restoreOnBoot=!!o.restoreOnBoot;
+  if(d.eyes)eyesInto(n,d.eyes,bad);
+  if(err)return{err};
+  const wifi=n.apSsid!==S.apSsid||n.apPass!==S.apPass||n.staSsid!==S.staSsid||n.staPass!==S.staPass;
+  if(n.bleOn!==S.bleOn)this.log(n.bleOn?`Bluetooth: on as "${AP}"`:'Bluetooth: off');
+  if(n.blePasskey!==S.blePasskey)this.log('Bluetooth: new passkey; phones must pair again');
+  S=n;
+  return{err:'',wifi};
+ },
+ configJson(){
+  return{wifi:{apSsid:apSsid(),apSsidIsDefault:!S.apSsid,apPasswordSet:S.apPass.length>=8,staSsid:S.staSsid},
+   ble:{on:S.bleOn,passkeyIsDefault:S.blePasskey==='123456'},
+   rails:{v12Mv:S.v12Mv,v36V:S.v36V,pdRequestMv:S.pdRequestMv},
+   limits:{i12WarnMa:S.i12WarnMa,i12CritMa:S.i12CritMa,i5WarnMa:S.i5WarnMa,i5CritMa:S.i5CritMa,
+    i36WarnMa:S.i36WarnMa,i36CritMa:S.i36CritMa,tempWarnC:S.tempWarnC,tempCritC:S.tempCritC,
+    tempShutdownC:S.tempShutdownC,chipWarnC:S.chipWarnC,chipCritC:S.chipCritC},
+   blower:{auto:S.blowerAuto,dutyPct:S.blowerDutyPct,offC:S.blowerOffC,startC:S.blowerStartC,
+    fullC:S.blowerFullC,minPct:S.blowerMinPct,maxPct:S.blowerMaxPct,boostWithMotors:S.blowerBoost},
+   leds:{status:S.statusLeds,eyes:S.eyeLeds,statusBrightness:S.statusBrightness},
+   eyes:{on:S.eyesOn,brightness:S.eyeBrightness,effect:S.eyeEffect,speed:S.eyeSpeed,
+    colors:S.eyeColor.map(hexColor)},
+   ambient:{on:S.lightOn,statusLeds:S.lightStatus,darkLux:S.lightDarkLux,
+    brightLux:S.lightBrightLux,darkPct:S.lightDarkPct},
+   outputs:{names:S.outName,restoreOnBoot:S.restoreOnBoot}};
+ },
+
+ // -- the loop: measurements, faults, light sensor, LEDs (every 50 ms)
+ tick(){
+  const t=now(),dt=t-this.lastTick;this.lastTick=t;
+  const L=this.light;
+  if(t>=L.next){
+   if(!L.found){if(B.lsOn){L.found=true;L.ok=false;L.misses=0;L.since=t;
+     this.log('light sensor found on J202 (VEML7700)');}}
+   else if(!B.lsOn){if(++L.misses>=3){L.found=false;L.ok=false;
+     this.log('light sensor on J202 not answering');}}
+   else{L.misses=0;if(t-L.since>=150){L.ok=true;L.lux=B.lux;}}
+   L.next=t+(L.found?200:5000);  // read every 200 ms; look for it every 5 s
+  }
+  let target=1;
+  if(S.lightOn&&L.ok){
+   const dark=Math.pow(S.lightDarkPct/100,1/2.2);
+   if(L.lux<=S.lightDarkLux)target=dark;
+   else if(L.lux<S.lightBrightLux){
+    const x=(Math.log(L.lux)-Math.log(S.lightDarkLux))/(Math.log(S.lightBrightLux)-Math.log(S.lightDarkLux));
+    target=dark+(1-dark)*x;}
+  }
+  L.level+=(target-L.level)*(1-Math.exp(-dt/300));L.k=Math.pow(L.level,2.2);
+  // outputs follow the rails
+  let cmd=this.outWant&~this.outLatched;
+  if(!good[1]())cmd=0;if(!good[2]())cmd&=0x0F;
+  B.outs=cmd;
+  const f=outFault()&cmd;
+  if(f&&!silent())for(let c=0;c<8;c++)if(f>>c&1){
+   this.outLatched|=1<<c;this.outWant&=~(1<<c);B.outs&=~(1<<c);B.faultCount++;
+   this.latch(3,`short or overheating on ${CONN[c]} (${S.outName[c]})`);}
+  if(t-this.evalAt>=200){this.evalAt=t;this.evaluate();}
+  // blower
+  const bt=B.tempC;let duty;
+  if(!S.blowerAuto)duty=S.blowerDutyPct;
+  else if(B.chipC>=S.chipWarnC||t<this.blower.boostUntil)duty=S.blowerMaxPct;
+  else if(bt<S.blowerStartC)duty=bt<S.blowerOffC||this.blower.duty===0?0:S.blowerMinPct;
+  else if(bt>=S.blowerFullC)duty=S.blowerMaxPct;
+  else duty=S.blowerMinPct+(S.blowerMaxPct-S.blowerMinPct)*(bt-S.blowerStartC)/(S.blowerFullC-S.blowerStartC);
+  this.blower.duty=good[0]()?duty:0;
+  // status LED and eyes
+  const lv=this.level(),blink=Math.floor(t/250)%2;
+  B.led=!this.evaluated?0x202020:[0x00FF00,0xFFC000,0xFF0000,blink?0xFF0000:0][lv];
+  const P=speedToMs(S.eyeSpeed),ph=(t%P)/P;
+  B.eyes=S.eyeLeds.map((p,i)=>{
+   if(!S.eyesOn||!good[0]())return 0;
+   let c=S.eyeColor[i],k=S.eyeBrightness/100*L.k;
+   if(S.eyeEffect==='throb')k*=0.15+0.85*(0.5-0.5*Math.cos(2*Math.PI*ph));
+   else if(S.eyeEffect==='blink')k*=ph<0.9?1:0;
+   else if(S.eyeEffect==='rainbow')c=hsv(ph);
+   else if(S.eyeEffect==='flicker')k*=0.6+0.4*((Math.floor(t/70)*7919+i*31)%97)/97;
+   else if(S.eyeEffect==='fire'){c=0xFF4000+(((Math.floor(t/90)*7919+i*13)%97)<<8&0x5F00);k*=0.7+0.3*((Math.floor(t/90)*31)%17)/17;}
+   return dimCoded(c,k);
+  });
+ },
+ evaluate(){
+  const cur=[],add=(lv,text)=>cur.push({lv,text});
+  const t=B.tempC,ts=fx(t,1)+' C';
+  if(t>=S.tempShutdownC&&(B.en[1]||B.en[2])){
+   this.tripRail(1,2,`board at ${ts}: fans and motors off`);this.tripRail(2,2,`board at ${ts}: fans and motors off`);}
+  else if(t>=S.tempCritC&&B.en[2])this.tripRail(2,2,`board at ${ts}: motors off`);
+  if(t>=S.tempCritC)add(2,'board temperature critical: '+ts);
+  else if(t>=S.tempWarnC)add(1,'board temperature high: '+ts);
+  const cs=fx(B.chipC,1)+' C';
+  if(B.chipC>=S.chipCritC&&B.en[2])this.tripRail(2,2,`ESP32 chip at ${cs}: motors off`);
+  if(B.chipC>=S.chipCritC)add(2,'ESP32 chip temperature critical: '+cs);
+  else if(B.chipC>=S.chipWarnC)add(1,`ESP32 chip temperature high: ${cs} (blower full speed)`);
+  if(B.en[1]&&sw()&&B.fault==='short12')this.tripRail(1,3,'12 V short circuit');
+  if(good[2]()&&silent())add(2,'output drivers (DRV81646) not answering');
+  if(B.pd.attached&&!B.pd.pd)add(1,'USB-C supply has no PD: 5 V only');
+  this.cur=cur;this.evaluated=true;
+  // new conditions go to the problem log (the same one again after 10 min)
+  if(this.ms()<5000)return;
+  for(const x of cur){
+   const key=x.text.replace(/[0-9.]+ C/,'');
+   if(!this.before.has(key)&&!(this.noted[key]>now()-600000)){
+    this.noted[key]=now();this.problem(x.lv===1?0:2,x.text);this.log(x.text);}
+  }
+  this.before=new Set(cur.map(x=>x.text.replace(/[0-9.]+ C/,'')));
+ },
+ extra5Ma(){
+  let ma=this.blower.duty*3.5;
+  for(const c of B.eyes||[])if(c)ma+=((c>>16&255)+(c>>8&255)+(c&255))/765*60;
+  return Math.round(ma);
+ }
+};
+// The eye settings of a request (eyes.*) into n: a copy of the settings.
+function eyesInto(n,d,bad){
+  if(d.on!==undefined)n.eyesOn=!!d.on;
+  num(d.brightness,'eyes.brightness',v=>n.eyeBrightness=Math.trunc(v),0,100,bad);
+  num(d.speed,'eyes.speed',v=>n.eyeSpeed=Math.trunc(v),1,100,bad);
+  if(d.effect!==undefined){if(FX.includes(d.effect))n.eyeEffect=d.effect;
+   else bad('eyes.effect','steady, throb, blink, rainbow, flicker or fire');}
+  const col=s=>/^#[0-9a-fA-F]{6}$/.test(s)?parseInt(s.slice(1),16):-1;
+  if(d.color!==undefined){const c=col(d.color);
+   if(c<0)bad('eyes.color','must be "#rrggbb"');else n.eyeColor=n.eyeColor.map(()=>c);}
+  if(d.colors!==undefined){
+   for(let i=0;i<d.colors.length&&i<4;i++){const c=col(d.colors[i]);
+    if(c<0){bad('eyes.colors','must be "#rrggbb"');break;}n.eyeColor[i]=c;}}
+  if(d.random!==undefined){
+   if(d.random!=='same'&&d.random!=='each')bad('eyes.random','"same" or "each"');
+   else{const r=()=>{const h=Math.random()*6,k=Math.floor(h),f=h-k;
+     const c=[[1,f,0],[1-f,1,0],[0,1,f],[0,1-f,1],[f,0,1],[1,0,1-f]][k];
+     return c.reduce((a,x)=>a*256+Math.round(x*255),0);};
+    const one=r();n.eyeColor=n.eyeColor.map(()=>d.random==='each'?r():one);}}
+}
+function num(v,k,set,lo,hi,bad){
+ if(v===undefined)return;
+ if(typeof v!=='number'||isNaN(v))return bad(k,'must be a number');
+ if(v<lo||v>hi)return bad(k,`must be ${lo}..${hi}`);
+ set(v);
+}
+function text(v,k,set,min,size,allowEmpty,bad){
+ if(v===undefined)return;
+ if(typeof v!=='string')return bad(k,'must be a string');
+ if(v.length>=size||(v.length<min&&!(allowEmpty&&v.length===0)))
+  return bad(k,`length must be ${min}..${size-1}`);
+ set(v);
+}
+function hsv(h){
+ const k=Math.floor(h*6)%6,f=h*6-Math.floor(h*6);
+ const c=[[1,f,0],[1-f,1,0],[0,1,f],[0,1-f,1],[f,0,1],[1,0,1-f]][k];
+ return c.reduce((a,x)=>a*256+Math.round(x*255),0);
+}
+// A share k of a colour's light, in coded (screen) values: what the eye sees.
+function dimCoded(c,k){
+ const m=Math.pow(Math.max(0,Math.min(1,k)),1/2.2);
+ return[16,8,0].reduce((a,s)=>a|Math.round((c>>s&255)*m)<<s,0);
+}
+
+// ---- Tabs, restarts and the board panel --------------------------------------
+let which='test';
+function restart(reason){
+ gen++;rxQ.length=0;
+ if(!B.pd)negotiate();
+ FW=which==='test'?TF:APP;
+ note(`${reason}: ${FW===TF?'PowerBoardTest':'PowerBoardApp'} starts`);
+ FW.start(reason);
+ draw();
+}
+function tab(t){
+ which=t;
+ $('tab-test').className=t==='test'?'on':'';$('tab-app').className=t==='app'?'on':'';
+ $('testsBox').style.display=t==='test'?'':'none';
+ $('ctrlc').style.display=t==='app'?'':'none';
+ $('tabNote').textContent='switching uploads the other firmware: the board restarts';
+ T.clear();restart('power-on');quick();
+ if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);
+}
+function replug(){
+ B.src=$('src').value;B.pdReq=0;negotiate();$('swNote').textContent='';
+ T.write('\r\n');note(`USB-C cable plugged in again: ${$('src').selectedOptions[0].text}`);
+ restart('power-on');
+}
+function swChanged(){
+ B.swV=+$('swV').value;B.swA=+$('swA').value;
+ $('swNote').textContent='read when the cable is plugged in: press "Plug in again"';
+}
+function setTemps(){
+ B.tempC=+$('tB').value;B.chipC=+$('tC').value;
+ $('tBv').textContent=`${fx(B.tempC,1)} °C (${degF(B.tempC)} °F)`;
+ $('tCv').textContent=`${fx(B.chipC,1)} °C (${degF(B.chipC)} °F)`;
+}
+function setLight(){
+ B.lsOn=$('lsOn').checked;B.lux=lux();
+ $('lux').disabled=!B.lsOn;
+ $('luxV').textContent=B.lsOn?fx(B.lux,B.lux<10?1:0)+' lx':'';
+}
+const QUICK={
+ test:['help','list','status','quick','all','test buttons','scan','pd','pd caps','12v',
+  'rail 12 on','rail 36 on','boost','out 6 on','drv','off'],
+ app:['','?','s','m','b','1','5','9','log','problems']};
+function quick(){
+ $('quick').innerHTML='';
+ for(const c of QUICK[which]){
+  const b=document.createElement('button');
+  b.textContent=c===''?'Enter (menu)':c;b.onclick=()=>sendLine(c);
+  $('quick').appendChild(b);
+ }
+}
+function holdButton(label,set){
+ const b=document.createElement('button');b.textContent=label;
+ const on=v=>{set(v);b.className=v?'on':'';};
+ b.addEventListener('pointerdown',e=>{on(true);b.setPointerCapture(e.pointerId);});
+ b.addEventListener('pointerup',()=>on(false));
+ b.addEventListener('pointercancel',()=>on(false));
+ b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){on(true);e.preventDefault();}});
+ b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')on(false);});
+ b.addEventListener('blur',()=>on(false));
+ return b;
+}
+function buildButtons(){
+ const td=$('btns');
+ for(let i=0;i<4;i++)td.appendChild(holdButton(`J205 pin ${i+2}`,v=>B.btn[i]=v));
+ td.appendChild(holdButton('BOOT (SW202)',v=>B.boot=v));
+ const r=document.createElement('button');r.textContent='RESET (SW201)';
+ r.onclick=()=>{T.write('\r\n');restart('reset button');};
+ td.appendChild(r);
+}
+const dot=(c,title)=>`<span class="dot" style="background:${c}"${title?` title="${title}"`:''}></span>`;
+const col=c=>'#'+hex6(c);
+let lastTests='';
+function draw(){
+ if(!FW)return;
+ const m=meas(),st=driversPowered()?outState():0,f=outFault();
+ const d201=good[0]()?col(B.led):'#fff';
+ $('leds').innerHTML=
+  `${dot('#0c0')} D101 USB power &nbsp; ${dot(sw()?'#36f':'#fff')} D102 VBUS on &nbsp; `+
+  `${dot(B.pd.pd?'#fff':'#e00')} D103 no PD contract &nbsp; ${dot(f?'#e00':'#fff')} D501 output fault &nbsp; `+
+  `${dot(d201)} D201 status <span class="muted">${good[0]()?'#'+hex6(B.led):'(no 5 V)'}</span>`;
+ $('rails').innerHTML=RN.map((n,r)=>`${n} ${B.en[r]?'on':'off'} ${dot(pgPin(r)?'#0c0':'#ccc')} ${r===2?'nFAULT':'PG'}`).join(' &nbsp; ')+
+  ` &nbsp; <span class="muted">12 V set ${fx(B.v12/1000,2)} V, 36 V set ${B.boostV?B.boostV+' V':'by ATRK'}</span>`;
+ let h='';
+ for(let i=0;i<8;i++)h+=`${dot(f>>i&1?'#e00':st>>i&1?'#0c0':'#fff')} J${501+i} `;
+ $('outs').innerHTML=h;
+ $('j204').innerHTML=B.j204.map((v,i)=>`${dot(v&&good[0]()?'#fc0':'#fff')} pin ${i+2}`).join(' &nbsp; ');
+ $('eyes').innerHTML=FW===APP?S.eyeLeds.map((p,i)=>`${dot(B.eyes&&B.eyes[i]?col(B.eyes[i]):'#000')} pixel ${p}`).join(' &nbsp; ')+
+  ` <span class="muted">as the eye sees them: brightness, dimming and effect included (${APP.light.k<0.995?'dimmed to '+Math.round(APP.light.k*100)+' % of their light':'not dimmed'})</span>`
+  :'<span class="muted">dark: PowerBoardTest doesn\'t drive them</span>';
+ const c=B.pd;
+ $('reads').innerHTML=`VBUS ${fx(c.vbusMv/1000,2)} V (${c.pd?`PD contract ${fx(c.mv/1000,1)} V / ${fx(c.ma/1000,2)} A`:'no PD contract'}), switch ${sw()?'on':'off'}<br>`+
+  `5 V ${monText(m.v5,m.i5)} &nbsp; 12 V ${monText(m.v12,m.i12)} &nbsp; 36 V input ${monText(m.vin,m.iin)}`;
+ const p=$('prompt'),pt=FW===TF?TF.prompt:'';
+ p.style.display=pt?'block':'none';p.textContent=pt;
+ if(FW===TF){
+  const S2=['NOT RUN','RUNNING','PASS','FAIL','SKIPPED'];
+  h='<tr><th>#</th><th>Test</th><th>Result</th><th>ms</th><th>Details</th><th></th></tr>';
+  TESTS.forEach((t,i)=>{const r=TF.res[i];
+   h+=`<tr><td>${dot(col(t[2]))} ${i+1}</td><td>${t[1]}</td><td class="${S2[r.s].split(' ')[0]}">${S2[r.s]}</td>`+
+    `<td>${r.ms||''}</td><td>${r.msg}</td><td><button ${TF.busy?'disabled':''} onclick="sendLine('test ${t[0]}')">Run</button></td></tr>`;});
+  if(h!==lastTests){lastTests=h;$('tests').innerHTML=h;}
+ }
+}
+buildButtons();setTemps();setLight();
+setInterval(()=>{if(!FW)return;if(FW===TF)TF.tick();else APP.tick();},50);
+setInterval(draw,200);
+negotiate();
+tab(location.hash==='#app'?'app':'test');
+addEventListener('hashchange',()=>{const t=location.hash==='#app'?'app':'test';if(t!==which)tab(t);});
+</script></body></html>

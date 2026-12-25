@@ -1,0 +1,3583 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-21T13:57:59",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "key": "silk_edge_clearance"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '4.7 µF ±10% 100 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C101",
+                    "pos": {
+                        "x": 117.0,
+                        "y": 58.2
+                    },
+                    "uuid": "71d8b968-10d0-454e-8944-b518c755f8f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '1 µF ±10% 50 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C102",
+                    "pos": {
+                        "x": 114.45,
+                        "y": 56.0
+                    },
+                    "uuid": "d878589c-a113-41f8-926b-e786c8df7147"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '10 µF ±10% 50 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C103",
+                    "pos": {
+                        "x": 125.0,
+                        "y": 58.2
+                    },
+                    "uuid": "cc778350-8bfc-4681-b3c5-f5fd0fc75c8d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C104",
+                    "pos": {
+                        "x": 118.0,
+                        "y": 54.6
+                    },
+                    "uuid": "16832e78-cbe0-47a4-9058-c2d8d84ce26e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C105",
+                    "pos": {
+                        "x": 120.6,
+                        "y": 54.4
+                    },
+                    "uuid": "845521d1-3fb4-4e28-8a92-ce916ea99e44"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '1 µF ±10% 25 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C106",
+                    "pos": {
+                        "x": 120.6,
+                        "y": 55.4
+                    },
+                    "uuid": "7eab7e34-cf3d-4b2a-ac19-80c1b0276ae2"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C107",
+                    "pos": {
+                        "x": 122.5,
+                        "y": 55.4
+                    },
+                    "uuid": "483ddf41-eb59-4382-b33c-1fbb641a4938"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '1 µF ±10% 25 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C108",
+                    "pos": {
+                        "x": 122.5,
+                        "y": 54.4
+                    },
+                    "uuid": "77e14c1c-3a27-4ce6-80d8-4683384b6b9f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C109",
+                    "pos": {
+                        "x": 104.3,
+                        "y": 69.3
+                    },
+                    "uuid": "20f7f0d7-aed4-4c2b-a111-7586c448c01e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Light emitting diode, small symbol, filled shape', Schematic: 'Green LED, 525 nm, 20 mA, 0603')",
+            "items": [
+                {
+                    "description": "Footprint D101",
+                    "pos": {
+                        "x": 102.3,
+                        "y": 71.4
+                    },
+                    "uuid": "5f249d41-1c02-4dae-b586-3510540a1617"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Light emitting diode, small symbol, filled shape', Schematic: 'Blue LED, 470 nm, 20 mA, 0603')",
+            "items": [
+                {
+                    "description": "Footprint D102",
+                    "pos": {
+                        "x": 102.3,
+                        "y": 73.1
+                    },
+                    "uuid": "d9534fa1-b3f4-4516-92c6-fb767af6b480"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Light emitting diode, small symbol, filled shape', Schematic: 'Red LED, 630 nm, 20 mA, 0603')",
+            "items": [
+                {
+                    "description": "Footprint D103",
+                    "pos": {
+                        "x": 102.3,
+                        "y": 74.9
+                    },
+                    "uuid": "cf2dd087-d8ff-4558-8558-ae244f7ded11"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'GCT USB4085 USB 2.0 Type-C receptacle, through-hole right angle; shield pin numbered SH to match the Connector_USB:USB_C_Receptacle_GCT_USB4085 footprint', Schematic: 'USB 2.0 Type-C receptacle, 5 A, 48 V, through-hole right angle')",
+            "items": [
+                {
+                    "description": "Footprint J101",
+                    "pos": {
+                        "x": 106.2,
+                        "y": 60.4
+                    },
+                    "uuid": "f6564c38-ff1b-4eee-89b0-af717644d96e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '10 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R101",
+                    "pos": {
+                        "x": 105.0,
+                        "y": 71.4
+                    },
+                    "uuid": "d0dfb9fb-5617-463b-acad-5de335c359c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '10 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R102",
+                    "pos": {
+                        "x": 105.0,
+                        "y": 73.1
+                    },
+                    "uuid": "27dbdf9b-8ac1-4778-a0c0-fa2da63671a7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '10 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R103",
+                    "pos": {
+                        "x": 128.7,
+                        "y": 59.4
+                    },
+                    "uuid": "e8b601f9-11f0-4e93-beee-ec17c6cf30a8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '2.2 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R104",
+                    "pos": {
+                        "x": 119.2,
+                        "y": 47.9
+                    },
+                    "uuid": "23ee1ddd-292a-4c3e-b436-9a8d3c774cb8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '5.1 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R107",
+                    "pos": {
+                        "x": 122.4,
+                        "y": 48.1
+                    },
+                    "uuid": "edcf85d7-1f2b-4d7b-963f-ee0a72d9cb34"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '5.1 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R108",
+                    "pos": {
+                        "x": 108.2,
+                        "y": 58.2
+                    },
+                    "uuid": "5d573e47-895f-4647-916c-a4d58a2a69b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '5.1 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R109",
+                    "pos": {
+                        "x": 110.1,
+                        "y": 58.2
+                    },
+                    "uuid": "dd425fb0-0f6b-4f12-bb4e-dfea3ae4a9aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '0 Ω jumper resistor, 1/16 W, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R110",
+                    "pos": {
+                        "x": 102.4,
+                        "y": 47.6
+                    },
+                    "uuid": "9bca05fe-85e3-44f4-b15a-0505198bed4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '1 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R111",
+                    "pos": {
+                        "x": 104.3,
+                        "y": 47.6
+                    },
+                    "uuid": "e6ab4409-2aba-473a-84c3-e856baba643f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '2.4 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R112",
+                    "pos": {
+                        "x": 106.8,
+                        "y": 47.2
+                    },
+                    "uuid": "8f6747e8-9a51-46be-9e64-87812a896370"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '1 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R113",
+                    "pos": {
+                        "x": 104.91125,
+                        "y": 74.9
+                    },
+                    "uuid": "0425e2bf-9b07-4670-a396-d1600db41fb0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '5.1 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R114",
+                    "pos": {
+                        "x": 107.8,
+                        "y": 47.2
+                    },
+                    "uuid": "408349f3-ade4-41c5-8137-a3e310dc8b29"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '1 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R115",
+                    "pos": {
+                        "x": 108.8,
+                        "y": 47.2
+                    },
+                    "uuid": "78bfa125-9767-47d5-b5f2-2e574e697832"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '2.4 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R116",
+                    "pos": {
+                        "x": 109.8,
+                        "y": 47.2
+                    },
+                    "uuid": "c99b9926-62e9-4a18-9c7f-811696fc2619"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '5.1 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R117",
+                    "pos": {
+                        "x": 110.8,
+                        "y": 47.2
+                    },
+                    "uuid": "c4760b58-2680-4d08-a082-c014cd07a4f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '1 MΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R118",
+                    "pos": {
+                        "x": 102.4,
+                        "y": 69.3
+                    },
+                    "uuid": "41ade27b-a87c-4248-8e96-4d83ec250018"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '10 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R119",
+                    "pos": {
+                        "x": 123.6,
+                        "y": 51.1
+                    },
+                    "uuid": "57230206-0fc3-4f93-b69d-e80604ec4363"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '8x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol', Schematic: '8-position SPST slide DIP switch, 1.27 mm pitch, 25 mA 24 V, SMD gull wing')",
+            "items": [
+                {
+                    "description": "Footprint SW101",
+                    "pos": {
+                        "x": 107.4,
+                        "y": 52.9
+                    },
+                    "uuid": "ebbf353e-6937-4498-8d71-1586b8a6eaf1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'High voltage USB PD power switch', Schematic: 'High-voltage USB PD power switch, 2.5-20 V, 5 A, 30 mΩ, overvoltage lockout, WLCSP-15')",
+            "items": [
+                {
+                    "description": "Footprint U101",
+                    "pos": {
+                        "x": 121.0,
+                        "y": 58.7
+                    },
+                    "uuid": "9b914aea-9bac-4aa8-96c2-fa444036187e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Stand-alone USB PD controller (with sink Auto-run mode), QFN-24', Schematic: 'EZ-PD BCR stand-alone USB PD sink controller, I2C, QFN-24 4x4 mm')",
+            "items": [
+                {
+                    "description": "Footprint U102",
+                    "pos": {
+                        "x": 120.2,
+                        "y": 51.3
+                    },
+                    "uuid": "84e50626-36f7-4105-8def-fd71f903196e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '22 µF ±10% 25V Ceramic Capacitor X5R 1206 (3216 Metric)', Schematic: '22 µF ±10% 25 V X5R ceramic capacitor, 1206')",
+            "items": [
+                {
+                    "description": "Footprint C201",
+                    "pos": {
+                        "x": 125.7,
+                        "y": 48.2
+                    },
+                    "uuid": "e0c9c595-4d93-441f-bde3-e4c20ebcd8fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C202",
+                    "pos": {
+                        "x": 128.7,
+                        "y": 48.4
+                    },
+                    "uuid": "9a80500d-c2bd-49d9-847f-44b88e115984"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '10 µF ±20% 25 V X5R ceramic capacitor, 0603')",
+            "items": [
+                {
+                    "description": "Footprint C203",
+                    "pos": {
+                        "x": 168.9,
+                        "y": 65.7
+                    },
+                    "uuid": "84cd377d-45e1-4033-8caa-fe2a4277ff44"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '1 µF ±10% 25 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C205",
+                    "pos": {
+                        "x": 169.62,
+                        "y": 68.32
+                    },
+                    "uuid": "0df7466d-eab5-419b-aef8-8565f29867c5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C206",
+                    "pos": {
+                        "x": 128.7,
+                        "y": 50.8
+                    },
+                    "uuid": "0f700fc7-ba62-47d4-800a-51c13ca601b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '1 µF ±10% 25 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C207",
+                    "pos": {
+                        "x": 127.7,
+                        "y": 50.8
+                    },
+                    "uuid": "d9329c10-975a-4a58-9906-1c89a231d241"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C208",
+                    "pos": {
+                        "x": 127.1,
+                        "y": 74.6
+                    },
+                    "uuid": "b8da934e-7b28-4b93-be2d-57338df03201"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '4.7 µF ±10% 100 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C209",
+                    "pos": {
+                        "x": 126.7,
+                        "y": 80.6
+                    },
+                    "uuid": "af1b8b66-1996-4c77-8c40-2c066f1deca8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '47 µF ±10% 6.3 V X7R ceramic capacitor, AEC-Q200, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C210",
+                    "pos": {
+                        "x": 114.1,
+                        "y": 75.0
+                    },
+                    "uuid": "54af312d-19c9-4231-99ac-2f30699630a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C211",
+                    "pos": {
+                        "x": 154.2,
+                        "y": 54.8
+                    },
+                    "uuid": "686e6fed-7738-411a-968c-bce1408c1cb2"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C212",
+                    "pos": {
+                        "x": 156.6,
+                        "y": 55.0
+                    },
+                    "uuid": "8b3f9fd5-1ec4-4260-b0e8-1f28c1f1efe3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '1 µF ±10% 25 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C213",
+                    "pos": {
+                        "x": 156.6,
+                        "y": 54.0
+                    },
+                    "uuid": "23b9aabc-611b-49ba-b880-9c71c78a05b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '1 µF ±10% 25 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C214",
+                    "pos": {
+                        "x": 105.2,
+                        "y": 89.65
+                    },
+                    "uuid": "ace88053-37d8-44ed-884b-6013cc0e929a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '1 µF ±10% 25 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C215",
+                    "pos": {
+                        "x": 158.6,
+                        "y": 54.5
+                    },
+                    "uuid": "f6e7d2eb-3dd7-4f96-8c4b-d0ff5f34911a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C216",
+                    "pos": {
+                        "x": 111.9,
+                        "y": 61.2
+                    },
+                    "uuid": "bd08c5d7-2fb1-4655-9e46-2d35efacbeed"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '1 µF ±10% 25 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C217",
+                    "pos": {
+                        "x": 169.7,
+                        "y": 48.4
+                    },
+                    "uuid": "a9e5eb4f-db25-4958-9b6b-b9aae78f2b8e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '1 µF ±10% 25 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C218",
+                    "pos": {
+                        "x": 169.62,
+                        "y": 62.1
+                    },
+                    "uuid": "9ad216c6-c775-445a-b159-dc0599a45399"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '1 µF ±10% 25 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C219",
+                    "pos": {
+                        "x": 115.2,
+                        "y": 78.3
+                    },
+                    "uuid": "247f663f-fd61-4132-aa71-540c970f1c6f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C220",
+                    "pos": {
+                        "x": 138.5,
+                        "y": 103.9
+                    },
+                    "uuid": "7d8d9b1c-f86c-4a97-b02c-89d33f94d36d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '56 pF ±5% 50 V C0G ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C221",
+                    "pos": {
+                        "x": 130.5,
+                        "y": 78.1
+                    },
+                    "uuid": "db5db6aa-e034-4728-a0bd-f79e23780909"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Addressable RGB LED with built-in WS2812C driver, 2.0x2.0 mm')",
+            "items": [
+                {
+                    "description": "Footprint D201",
+                    "pos": {
+                        "x": 102.4,
+                        "y": 90.2
+                    },
+                    "uuid": "f1952f14-c250-45cf-9082-888cb77ee68a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Bidirectional transient-voltage-suppression diode', Schematic: '3.3 V unidirectional TVS diode, 120 W (8/20 µs), 6.5 V clamp at 5 A, SOD-523')",
+            "items": [
+                {
+                    "description": "Footprint D202",
+                    "pos": {
+                        "x": 169.4,
+                        "y": 67.15
+                    },
+                    "uuid": "e4991a8d-8ee6-4f9b-a1c1-f6c8d15f07c0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '120W (8/20us) unidirectional TVS diode, 5.0Vr, 9V clamp at 5A, SOD-523', Schematic: '5 V unidirectional TVS diode, 120 W (8/20 µs), 9 V clamp at 5 A, SOD-523')",
+            "items": [
+                {
+                    "description": "Footprint D203",
+                    "pos": {
+                        "x": 169.4,
+                        "y": 64.2
+                    },
+                    "uuid": "41fd7d02-70b2-4c0e-8f9b-388db8823043"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '120W (8/20us) unidirectional TVS diode, 5.0Vr, 9V clamp at 5A, SOD-523', Schematic: '5 V unidirectional TVS diode, 120 W (8/20 µs), 9 V clamp at 5 A, SOD-523')",
+            "items": [
+                {
+                    "description": "Footprint D204",
+                    "pos": {
+                        "x": 160.1,
+                        "y": 51.85
+                    },
+                    "uuid": "a569b0a6-40b9-41a7-adfe-db6a3dbb8da0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '120W (8/20us) unidirectional TVS diode, 5.0Vr, 9V clamp at 5A, SOD-523', Schematic: '5 V unidirectional TVS diode, 120 W (8/20 µs), 9 V clamp at 5 A, SOD-523')",
+            "items": [
+                {
+                    "description": "Footprint D205",
+                    "pos": {
+                        "x": 169.4,
+                        "y": 60.9
+                    },
+                    "uuid": "d1348715-c78d-4dd6-ba97-5f91bdf059c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '400W unidirectional Transient Voltage Suppressor, 5.0Vr, SMA(DO-214AC)', Schematic: '5 V unidirectional TVS diode, 400 W (10/1000 µs), 9.2 V clamp at 43.5 A, SMA (DO-214AC)')",
+            "items": [
+                {
+                    "description": "Footprint D206",
+                    "pos": {
+                        "x": 166.0,
+                        "y": 78.0
+                    },
+                    "uuid": "55ae5a59-8e67-40d5-b430-6c474c940a79"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '7.3V Clamp 54.8A Ipp Tvs Diode Surface Mount DO-214AC (SMA)', Schematic: '3.3 V bidirectional TVS diode, 400 W (10/1000 µs), 7.3 V clamp at 54.8 A, SMA (DO-214AC)')",
+            "items": [
+                {
+                    "description": "Footprint D207",
+                    "pos": {
+                        "x": 167.1,
+                        "y": 50.8
+                    },
+                    "uuid": "722bf3c8-a42a-463d-9d48-5cc6696d963a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '1-Channel 5.5 V ESD Protection, 0.42 pF, X1SON-2', Schematic: '1-channel 5.5 V ESD protection diode, 0.42 pF, X1SON-2')",
+            "items": [
+                {
+                    "description": "Footprint D208",
+                    "pos": {
+                        "x": 169.5,
+                        "y": 59.7
+                    },
+                    "uuid": "7d0ad18a-a668-4945-a226-7b87c6d0f0a9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Connector Header Through Hole 6 position 0.049\" (1.25mm)', Schematic: 'PicoBlade 6-pin header, vertical, through-hole, pitch 0.049\" (1.25mm)')",
+            "items": [
+                {
+                    "description": "Footprint J201",
+                    "pos": {
+                        "x": 154.2,
+                        "y": 68.5
+                    },
+                    "uuid": "2805a130-bd7b-499e-8333-3424509bfa7c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Connector Header Through Hole 6 position 0.049\" (1.25mm)', Schematic: 'PicoBlade 6-pin header, vertical, through-hole, pitch 0.049\" (1.25mm)')",
+            "items": [
+                {
+                    "description": "Footprint J202",
+                    "pos": {
+                        "x": 172.4,
+                        "y": 66.15
+                    },
+                    "uuid": "e89a613d-d382-47b1-bd3d-6396ade91fed"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'PicoBlade 3-pin header, 1.25 mm pitch, vertical, through-hole')",
+            "items": [
+                {
+                    "description": "Footprint J203",
+                    "pos": {
+                        "x": 172.4,
+                        "y": 59.5
+                    },
+                    "uuid": "baa29873-de37-4eaa-a74e-a40ca3c6ca34"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Connector Header Through Hole 6 position 0.049\" (1.25mm)', Schematic: 'PicoBlade 6-pin header, vertical, through-hole, pitch 0.049\" (1.25mm)')",
+            "items": [
+                {
+                    "description": "Footprint J204",
+                    "pos": {
+                        "x": 160.8,
+                        "y": 54.6
+                    },
+                    "uuid": "ee59a7d3-3f71-479d-a1dd-a75b6f5fc2fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Connector Header Through Hole 6 position 0.049\" (1.25mm)', Schematic: 'PicoBlade 6-pin header, vertical, through-hole, pitch 0.049\" (1.25mm)')",
+            "items": [
+                {
+                    "description": "Footprint J205",
+                    "pos": {
+                        "x": 172.4,
+                        "y": 49.1
+                    },
+                    "uuid": "a48aa636-13ee-4c85-a280-8b62acad4c5f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '10 µH shielded power inductor, 68 mΩ max, Irms 3.5 A, Isat 6.0 A (fits MWSA0603S land)', Schematic: '10 µH ±20% shielded power inductor, 68 mΩ max, Irms 3.5 A, Isat 6.0 A, 7.0x6.6x2.8 mm')",
+            "items": [
+                {
+                    "description": "Footprint L201",
+                    "pos": {
+                        "x": 120.3,
+                        "y": 76.9
+                    },
+                    "uuid": "9730014b-e9bd-478b-a08a-40fa6ef8c94b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Dual NPN pre-biased transistor, 4.7 kΩ base resistor, 50 V, 100 mA, SOT-363')",
+            "items": [
+                {
+                    "description": "Footprint Q201",
+                    "pos": {
+                        "x": 155.3,
+                        "y": 64.2
+                    },
+                    "uuid": "2e880117-1297-4f43-b447-143aa4dcdc23"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '10 kOhms ±1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Moisture Resistant Thick Film', Schematic: '10 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R201",
+                    "pos": {
+                        "x": 155.2,
+                        "y": 62.1
+                    },
+                    "uuid": "290178ad-1c9b-43ad-b575-6cc9fa8e6219"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '10 kOhms ±1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Moisture Resistant Thick Film', Schematic: '10 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R202",
+                    "pos": {
+                        "x": 149.5,
+                        "y": 65.3
+                    },
+                    "uuid": "c09da778-5d50-43ab-88c5-1270580f6ad8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '10 kOhms ±1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Moisture Resistant Thick Film', Schematic: '10 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R203",
+                    "pos": {
+                        "x": 133.4,
+                        "y": 67.4
+                    },
+                    "uuid": "8ea738e4-8285-40bf-8cd0-d9c03fc289d4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '10 kOhms ±1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Moisture Resistant Thick Film', Schematic: '10 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R204",
+                    "pos": {
+                        "x": 126.7,
+                        "y": 50.8
+                    },
+                    "uuid": "92ef5ba0-6db9-4dd2-a1d2-7bc84f023ac9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '10 kOhms ±1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Moisture Resistant Thick Film', Schematic: '10 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R205",
+                    "pos": {
+                        "x": 167.9,
+                        "y": 68.85
+                    },
+                    "uuid": "48f8c026-35b7-4f36-8ec2-8ccdff94b6e6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '2.2 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R206",
+                    "pos": {
+                        "x": 150.6,
+                        "y": 50.1
+                    },
+                    "uuid": "2173e788-5fb4-4293-b7fc-c998200be50f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '2.2 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R207",
+                    "pos": {
+                        "x": 150.6,
+                        "y": 48.8
+                    },
+                    "uuid": "303e1bbe-8cc0-4b38-abc3-d87e79306356"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '100 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R208",
+                    "pos": {
+                        "x": 129.5,
+                        "y": 78.1
+                    },
+                    "uuid": "e897385c-33ab-4c39-9d6c-1b10c4570c59"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '22 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R209",
+                    "pos": {
+                        "x": 129.5,
+                        "y": 76.2
+                    },
+                    "uuid": "28d65779-3859-42db-a6f8-afba8886adca"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: '100 Ω ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R210",
+                    "pos": {
+                        "x": 169.5,
+                        "y": 58.7
+                    },
+                    "uuid": "7e18ebb4-e760-4841-90c9-d18cb57b1773"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '10 kOhms ±1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Moisture Resistant Thick Film', Schematic: '10 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R211",
+                    "pos": {
+                        "x": 135.0,
+                        "y": 67.4
+                    },
+                    "uuid": "3b5318dc-746f-4ae1-bba1-1dc1b2260368"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '33 Ω ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R212",
+                    "pos": {
+                        "x": 166.8,
+                        "y": 70.8
+                    },
+                    "uuid": "c49b8f0c-6ea7-497f-a711-384edbb532df"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '33 Ω ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R213",
+                    "pos": {
+                        "x": 166.8,
+                        "y": 71.8
+                    },
+                    "uuid": "61f26031-29d1-4a32-b19e-7c7d5cfd8f59"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Tactile switch SPST-NO, 1.2 N, 50 mA 32 V, 4.2x2.8 mm SMD, no ground pin')",
+            "items": [
+                {
+                    "description": "Footprint SW201",
+                    "pos": {
+                        "x": 102.6,
+                        "y": 80.25
+                    },
+                    "uuid": "5a3f4283-deaf-4108-af7a-9a252ae734d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '', Schematic: 'Tactile switch SPST-NO, 1.2 N, 50 mA 32 V, 4.2x2.8 mm SMD, no ground pin')",
+            "items": [
+                {
+                    "description": "Footprint SW202",
+                    "pos": {
+                        "x": 102.6,
+                        "y": 85.95
+                    },
+                    "uuid": "3b704cd0-6d53-428c-a2da-95b980826201"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Bluetooth, WiFi 802.11b/g/n, Bluetooth v5.0 Transceiver Module 2.4GHz PCB Trace Surface Mount', Schematic: 'ESP32-S3 Wi-Fi and Bluetooth 5 LE module, 16 MB flash, 8 MB PSRAM, PCB antenna')",
+            "items": [
+                {
+                    "description": "Footprint U201",
+                    "pos": {
+                        "x": 139.1,
+                        "y": 52.8
+                    },
+                    "uuid": "ce2b9153-3354-4b54-800e-55c2ffaf0e6e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Very low capacitance ESD protection diode, 2 data-line, SOT-23-6', Schematic: '2-line USB ESD protection, 5.25 V, 3.5 pF max, SOT-23-6')",
+            "items": [
+                {
+                    "description": "Footprint U202",
+                    "pos": {
+                        "x": 110.4,
+                        "y": 63.4
+                    },
+                    "uuid": "75ac55b5-0eaa-4d12-ad24-f93f025766d8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '4.5V-28V input, 2A, 500kHz synchronous buck converter, Eco-mode, SOT-23-6', Schematic: '4.5-28 V input, 2 A, 500 kHz synchronous buck converter, SOT-23-6')",
+            "items": [
+                {
+                    "description": "Footprint U203",
+                    "pos": {
+                        "x": 126.9,
+                        "y": 77.1
+                    },
+                    "uuid": "0d495450-e946-4ab9-aa5e-47376faadb91"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Voltage Level Translator Bidirectional 1 Circuit 4 Channel 50Mbps 14-DHVQFN (2.5x3)', Schematic: '4-bit bidirectional level translator, open drain, 1.65-3.6 V to 2.3-5.5 V, DHVQFN-14 2.5x3 mm')",
+            "items": [
+                {
+                    "description": "Footprint U204",
+                    "pos": {
+                        "x": 155.2,
+                        "y": 57.5
+                    },
+                    "uuid": "0f619bb5-8c7d-4313-8059-2dfc4679b3a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '4-Channel 5.5 V ESD Protection Array, USON-10', Schematic: '4-channel 5.5 V ESD protection array, 0.5 pF, USON-10')",
+            "items": [
+                {
+                    "description": "Footprint U205",
+                    "pos": {
+                        "x": 158.1,
+                        "y": 57.3
+                    },
+                    "uuid": "926e4926-7bc1-42df-bd7b-29623b77f728"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '4-Channel Low Capacitance TVS Diode Array, DFN-10 / USON-10', Schematic: '4-channel 3.3 V low-capacitance TVS diode array, 0.35 pF max, U-DFN2510-10')",
+            "items": [
+                {
+                    "description": "Footprint U206",
+                    "pos": {
+                        "x": 169.5875,
+                        "y": 70.3
+                    },
+                    "uuid": "3eb4fc67-97ad-4516-ad26-20d7d6bbc5b6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '4-Channel Low Capacitance TVS Diode Array, DFN-10 / USON-10', Schematic: '4-channel 3.3 V low-capacitance TVS diode array, 0.35 pF max, U-DFN2510-10')",
+            "items": [
+                {
+                    "description": "Footprint U207",
+                    "pos": {
+                        "x": 169.0,
+                        "y": 54.2
+                    },
+                    "uuid": "befee2c4-e042-45a4-aa5a-a8e569d36899"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'I2C temperature sensor, +/-0.5C, addr 0x48 (ADD0=GND), ALERT -> GPIO9', Schematic: 'I2C temperature sensor, 12-bit, 0x48 (ADD0 = GND), alert output, SOT-563')",
+            "items": [
+                {
+                    "description": "Footprint U209",
+                    "pos": {
+                        "x": 141.0,
+                        "y": 103.1
+                    },
+                    "uuid": "05cfbce1-e7f6-4194-85a1-505790bd2e87"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Polarized capacitor, small US symbol', Schematic: '47 µF ±20% 35 V polymer hybrid aluminium capacitor, 60 mΩ, 6.3x5.8 mm SMD')",
+            "items": [
+                {
+                    "description": "Footprint C301",
+                    "pos": {
+                        "x": 136.3,
+                        "y": 86.2
+                    },
+                    "uuid": "c1f99959-9953-4e78-aa14-0851e8956a4c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Polarized capacitor, small US symbol', Schematic: '47 µF ±20% 35 V polymer hybrid aluminium capacitor, 60 mΩ, 6.3x5.8 mm SMD')",
+            "items": [
+                {
+                    "description": "Footprint C302",
+                    "pos": {
+                        "x": 145.9,
+                        "y": 86.2
+                    },
+                    "uuid": "869ce30e-3b2f-42d1-ad5c-cac78f87e4c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '10 µF ±10% 50 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C303",
+                    "pos": {
+                        "x": 146.4,
+                        "y": 101.6
+                    },
+                    "uuid": "b27609d2-9a19-4278-88e8-e9d4a23bc8fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '10 µF ±10% 50 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C304",
+                    "pos": {
+                        "x": 149.8,
+                        "y": 101.6
+                    },
+                    "uuid": "b1cf8e45-688b-4b11-86f7-3914288d6a38"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '10 µF ±20% 25 V X5R ceramic capacitor, 0603')",
+            "items": [
+                {
+                    "description": "Footprint C305",
+                    "pos": {
+                        "x": 166.9,
+                        "y": 85.1
+                    },
+                    "uuid": "dd77ca9d-e591-4ae6-a654-adc60eeb2bc1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '10 µF ±10% 50 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C306",
+                    "pos": {
+                        "x": 162.7,
+                        "y": 92.9
+                    },
+                    "uuid": "a97b9473-8c31-424d-9c0e-c6b438e2f92c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '22 µF ±10% 25V Ceramic Capacitor X5R 1206 (3216 Metric)', Schematic: '22 µF ±10% 25 V X5R ceramic capacitor, 1206')",
+            "items": [
+                {
+                    "description": "Footprint C307",
+                    "pos": {
+                        "x": 145.3,
+                        "y": 96.3
+                    },
+                    "uuid": "763c7390-fa3a-4a03-b55c-37b8e8f9b422"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '22 µF ±10% 25V Ceramic Capacitor X5R 1206 (3216 Metric)', Schematic: '22 µF ±10% 25 V X5R ceramic capacitor, 1206')",
+            "items": [
+                {
+                    "description": "Footprint C308",
+                    "pos": {
+                        "x": 147.7,
+                        "y": 96.3
+                    },
+                    "uuid": "d92e6a75-1987-4afc-972d-bd1581decd23"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '22 µF ±10% 25V Ceramic Capacitor X5R 1206 (3216 Metric)', Schematic: '22 µF ±10% 25 V X5R ceramic capacitor, 1206')",
+            "items": [
+                {
+                    "description": "Footprint C309",
+                    "pos": {
+                        "x": 150.1,
+                        "y": 96.3
+                    },
+                    "uuid": "4f8e9c0d-5020-47d0-af5c-4e70eb800560"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C310",
+                    "pos": {
+                        "x": 152.2,
+                        "y": 89.8
+                    },
+                    "uuid": "2526473e-650a-41e2-9bec-cb30e3f84c05"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '10 µF ±10% 50 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C312",
+                    "pos": {
+                        "x": 159.4,
+                        "y": 92.9
+                    },
+                    "uuid": "0655a39d-c197-4e0d-8a49-5f41073890ed"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '6.8 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C313",
+                    "pos": {
+                        "x": 141.3,
+                        "y": 92.3
+                    },
+                    "uuid": "8f8266e6-c890-4ab7-9e46-72239e13fc99"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '56 pF ±5% 50 V C0G ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C314",
+                    "pos": {
+                        "x": 140.3,
+                        "y": 94.2
+                    },
+                    "uuid": "418ac50b-f37b-4417-9dd6-d04fb7abe9c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '10 µF ±20% 25 V X5R ceramic capacitor, 0603')",
+            "items": [
+                {
+                    "description": "Footprint C318",
+                    "pos": {
+                        "x": 139.1,
+                        "y": 93.2
+                    },
+                    "uuid": "eb411b57-37e5-4948-bf77-31c5e57eb07a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C319",
+                    "pos": {
+                        "x": 138.4,
+                        "y": 102.8
+                    },
+                    "uuid": "26c6cd08-8717-46a2-875c-68551d56ad4a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C320",
+                    "pos": {
+                        "x": 137.9,
+                        "y": 93.8
+                    },
+                    "uuid": "dec6e279-dc35-4428-8a3f-a9e99a336e9e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '1 µF ±10% 25 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C322",
+                    "pos": {
+                        "x": 143.5,
+                        "y": 94.5
+                    },
+                    "uuid": "75aafc9c-2d9c-4de1-bcfa-3e3b97f7f5bf"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '10 µF ±10% 50 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C324",
+                    "pos": {
+                        "x": 153.0,
+                        "y": 96.3
+                    },
+                    "uuid": "66d92c6d-63b5-4fb1-8fd3-c00fb518bf21"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'CAP CER 0.1UF 50V X7R 0402 (at U301 VIN; same as C605, C104, C401)', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C326",
+                    "pos": {
+                        "x": 143.6,
+                        "y": 99.6
+                    },
+                    "uuid": "e99557fb-dac7-4954-91a7-58909f16e0e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'CAP CER 0.1UF 50V X7R 0402 (at U301 VOUT; same as C326, C605, C104)', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C327",
+                    "pos": {
+                        "x": 143.6,
+                        "y": 97.6
+                    },
+                    "uuid": "48e39862-b278-4ed1-b709-d2c155ddf961"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)', Schematic: 'JST PH 2-pin header, 2.0 mm pitch, 2 A 100 V, side entry, through-hole')",
+            "items": [
+                {
+                    "description": "Footprint J301",
+                    "pos": {
+                        "x": 169.9,
+                        "y": 85.95
+                    },
+                    "uuid": "bebaf8e2-3de1-4208-9607-0fdef2d99ed7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '4.7 µH ±20% shielded molded power inductor, 33 mΩ max, Irms 5.0 A, Isat 7.2 A (MWSA0603S)', Schematic: '4.7 µH ±20% shielded molded power inductor, 33 mΩ max, Irms 5.0 A, Isat 7.2 A, 7.0x6.6x2.8 mm')",
+            "items": [
+                {
+                    "description": "Footprint L301",
+                    "pos": {
+                        "x": 135.4,
+                        "y": 98.5
+                    },
+                    "uuid": "cd307ebe-cbb4-4aeb-b53f-1a12d9ce76fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23', Schematic: 'N-channel MOSFET, 50 V, 0.22 A, 3.5 Ω at 10 V, SOT-23')",
+            "items": [
+                {
+                    "description": "Footprint Q301",
+                    "pos": {
+                        "x": 128.5,
+                        "y": 89.5
+                    },
+                    "uuid": "f3af6fcc-d3af-4621-b3ba-7aed86561711"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23', Schematic: 'N-channel MOSFET, 50 V, 0.22 A, 3.5 Ω at 10 V, SOT-23')",
+            "items": [
+                {
+                    "description": "Footprint Q302",
+                    "pos": {
+                        "x": 128.5,
+                        "y": 93.3
+                    },
+                    "uuid": "251c665d-5e16-455c-bb0f-8a3c90a5d7ba"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'RES 100K 1% 1/16W 0402 (PG_12 divider top)', Schematic: '100 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R301",
+                    "pos": {
+                        "x": 142.3,
+                        "y": 94.2
+                    },
+                    "uuid": "8dca1c5f-20b6-4075-bf72-cf8885c2c8a8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'RES 121K 1% 1/16W 0402 (PG_12 divider bottom)', Schematic: '121 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R302",
+                    "pos": {
+                        "x": 146.2,
+                        "y": 92.6
+                    },
+                    "uuid": "9b4f42a6-3ffe-40e5-a6ba-b8119a65290d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'RES 49.9K 1% 1/16W 0402 (fsw ~395kHz)', Schematic: '49.9 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R303",
+                    "pos": {
+                        "x": 142.6,
+                        "y": 102.6
+                    },
+                    "uuid": "58ca32fe-7447-4ee2-b66e-9d5849ab67fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '11.8 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R307",
+                    "pos": {
+                        "x": 141.3,
+                        "y": 94.2
+                    },
+                    "uuid": "4f17ae02-7180-402e-b188-7100c245fc52"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '25 mΩ ±0.5% 1 W metal current-sense resistor, short-side terminals, 1206')",
+            "items": [
+                {
+                    "description": "Footprint R313",
+                    "pos": {
+                        "x": 156.2,
+                        "y": 95.2
+                    },
+                    "uuid": "fe324c71-5aea-412b-bacf-2acaebe4fc17"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '100 Ω ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R314",
+                    "pos": {
+                        "x": 155.2,
+                        "y": 92.2
+                    },
+                    "uuid": "ebec5ba7-f0d4-4c89-8d02-44795cba1c6d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '100 Ω ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R315",
+                    "pos": {
+                        "x": 156.5,
+                        "y": 92.2
+                    },
+                    "uuid": "e17d2423-82cb-4747-a690-6ac3829685b6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '36V 8A Buck-Boost Converter with I2C VQFN-HR-21', Schematic: 'Automotive 36 V 8 A buck-boost converter with I2C, VQFN-HR-21 3x5 mm')",
+            "items": [
+                {
+                    "description": "Footprint U301",
+                    "pos": {
+                        "x": 141.0,
+                        "y": 98.5
+                    },
+                    "uuid": "d0c20ce2-465c-4e14-bf59-ed52e2b9ff61"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Triple-Channel High-Side Shunt and Bus Voltage Monitor with I2C and SMBUS Compatible Interface, QFN-16', Schematic: '3-channel high-side current and bus voltage monitor, 26 V, I2C, VQFN-16 4x4 mm')",
+            "items": [
+                {
+                    "description": "Footprint U302",
+                    "pos": {
+                        "x": 153.7,
+                        "y": 86.6
+                    },
+                    "uuid": "ed9dbb16-0ad8-4a03-92f8-0e2766b4932b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '100 nF ±10% 100 V X7R ceramic capacitor, 0603')",
+            "items": [
+                {
+                    "description": "Footprint C401",
+                    "pos": {
+                        "x": 157.9,
+                        "y": 103.4
+                    },
+                    "uuid": "277fd4ea-cb9f-4606-873e-b71bc47addb6"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '4.7 µF ±10% 100 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C402",
+                    "pos": {
+                        "x": 169.8,
+                        "y": 110.6
+                    },
+                    "uuid": "da9746d1-2fc8-4156-8b86-0b48c4cca36e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '4.7 µF ±10% 100 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C403",
+                    "pos": {
+                        "x": 169.8,
+                        "y": 105.9
+                    },
+                    "uuid": "f41d8144-d6c3-45b4-a52f-6b78f1888aa5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '4.7 µF ±10% 100 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C404",
+                    "pos": {
+                        "x": 169.8,
+                        "y": 101.2
+                    },
+                    "uuid": "e792f7a1-fd89-43c5-b214-b8ffb12b3153"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor, small symbol', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C405",
+                    "pos": {
+                        "x": 159.9,
+                        "y": 105.4
+                    },
+                    "uuid": "322d7ef4-294a-4a26-b036-fcb9b8f24898"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '10 µF ±10% 50 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C406",
+                    "pos": {
+                        "x": 136.9,
+                        "y": 106.8
+                    },
+                    "uuid": "5d3d7288-a5f7-444f-b13c-9d283f1293da"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '10 µF ±10% 50 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C407",
+                    "pos": {
+                        "x": 140.3,
+                        "y": 106.8
+                    },
+                    "uuid": "130b68c4-1ee7-4d10-88c0-0278b4210707"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '10 µF ±10% 50 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C408",
+                    "pos": {
+                        "x": 143.7,
+                        "y": 106.8
+                    },
+                    "uuid": "0eddcc0a-3762-41b7-96f6-f09edfa4541b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '1 µF ±10% 50 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C409",
+                    "pos": {
+                        "x": 167.1,
+                        "y": 102.8
+                    },
+                    "uuid": "75a8ec17-4a30-4581-abb9-01dab5982a3e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '10 µF ±20% 25 V X5R ceramic capacitor, 0603')",
+            "items": [
+                {
+                    "description": "Footprint C410",
+                    "pos": {
+                        "x": 163.3,
+                        "y": 105.2
+                    },
+                    "uuid": "0779c9f7-b2df-4d8e-bef2-1bbaf52ab9cf"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '1 µF ±10% 25 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C411",
+                    "pos": {
+                        "x": 160.9,
+                        "y": 96.6
+                    },
+                    "uuid": "eca02a1e-4526-4405-80eb-a3f00afea419"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '4.7 µF ±10% 100 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C412",
+                    "pos": {
+                        "x": 173.15,
+                        "y": 96.5
+                    },
+                    "uuid": "b95f6c3f-f735-45ff-aaed-923fb8c376a3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '1 nF ±5% 50 V C0G ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C413",
+                    "pos": {
+                        "x": 157.1,
+                        "y": 99.2
+                    },
+                    "uuid": "a0986093-9f88-4962-a249-1f39bdf07104"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C414",
+                    "pos": {
+                        "x": 155.6,
+                        "y": 99.7
+                    },
+                    "uuid": "9eb5d9da-cab4-42ed-a182-03855660304c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '10 pF ±5% 50 V C0G ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C415",
+                    "pos": {
+                        "x": 158.9,
+                        "y": 96.6
+                    },
+                    "uuid": "f14eaa89-7f0c-4d0f-96b0-22d6d361a838"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '330 nF ±10% 10 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C416",
+                    "pos": {
+                        "x": 158.9,
+                        "y": 99.2
+                    },
+                    "uuid": "006da1bd-4814-4dd1-90ce-2044548cd97d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '4.7 µF ±10% 100 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C417",
+                    "pos": {
+                        "x": 169.8,
+                        "y": 96.5
+                    },
+                    "uuid": "881c2832-5e73-4d7a-b650-851fce72e4fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '4.7 µF ±10% 100 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C418",
+                    "pos": {
+                        "x": 173.15,
+                        "y": 105.9
+                    },
+                    "uuid": "cc362759-01d9-4eed-9d55-4a1767bb0dfe"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '100 pF ±5% 50 V C0G ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C419",
+                    "pos": {
+                        "x": 158.9,
+                        "y": 101.6
+                    },
+                    "uuid": "36859422-2352-4a2e-916f-b07f2f175980"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '4.7 µF ±10% 100 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C420",
+                    "pos": {
+                        "x": 173.15,
+                        "y": 101.2
+                    },
+                    "uuid": "96c51c63-78e6-4bda-a82d-1494f0376565"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Unpolarized capacitor', Schematic: '4.7 µF ±10% 100 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C421",
+                    "pos": {
+                        "x": 173.15,
+                        "y": 110.6
+                    },
+                    "uuid": "7a747ee8-cc1d-4375-91af-70a1ecf2aa71"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)', Schematic: 'JST PH 2-pin header, 2.0 mm pitch, 2 A 100 V, side entry, through-hole')",
+            "items": [
+                {
+                    "description": "Footprint J401",
+                    "pos": {
+                        "x": 169.9,
+                        "y": 118.5
+                    },
+                    "uuid": "88870821-e6f6-442f-b5d4-64be7de5d547"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '22 µH Shielded Drum Core, Wirewound Inductor 9 A 37mOhm Max, Isat 12 A', Schematic: '22 µH ±20% shielded power inductor, 37 mΩ max, Irms 9 A, Isat 12 A, 13.5x12.5x6.2 mm')",
+            "items": [
+                {
+                    "description": "Footprint L401",
+                    "pos": {
+                        "x": 152.85,
+                        "y": 113.0
+                    },
+                    "uuid": "13d1dd76-4ba4-41a2-8da7-50ff9c45f44c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'N-MOSFET 60V 71A 6.1mOhm@10V 8.8mOhm@4.5V SO-8FL (5x6)', Schematic: 'N-channel MOSFET, 60 V, 71 A, 6.1 mΩ max at 10 V, SO-8FL (DFN5 5x6 mm)')",
+            "items": [
+                {
+                    "description": "Footprint Q401",
+                    "pos": {
+                        "x": 164.05,
+                        "y": 110.0
+                    },
+                    "uuid": "78a52049-187a-4f56-ab59-0b6e149c4f01"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'N-MOSFET 60V 71A 6.1mOhm@10V 8.8mOhm@4.5V SO-8FL (5x6)', Schematic: 'N-channel MOSFET, 60 V, 71 A, 6.1 mΩ max at 10 V, SO-8FL (DFN5 5x6 mm)')",
+            "items": [
+                {
+                    "description": "Footprint Q405",
+                    "pos": {
+                        "x": 164.05,
+                        "y": 115.9
+                    },
+                    "uuid": "50780584-e43f-41fe-be2c-07c29a201c38"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '1 Ω ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R401",
+                    "pos": {
+                        "x": 158.9,
+                        "y": 105.4
+                    },
+                    "uuid": "b2a91337-0246-4a35-9e6b-f70213ac879c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '10 mΩ ±1% 0.5 W thick-film current-sense resistor, 1206')",
+            "items": [
+                {
+                    "description": "Footprint R402",
+                    "pos": {
+                        "x": 147.9,
+                        "y": 105.25
+                    },
+                    "uuid": "cbadbdff-def9-4b9d-807c-feed44e422cd"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '10 Ω ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R403",
+                    "pos": {
+                        "x": 161.3,
+                        "y": 105.4
+                    },
+                    "uuid": "d5c65acc-6ff1-4d73-90eb-30f3a9efdca1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '71.5 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R405",
+                    "pos": {
+                        "x": 161.9,
+                        "y": 96.6
+                    },
+                    "uuid": "9776ca42-5013-4954-963c-50d4067f6861"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '5.1 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R406",
+                    "pos": {
+                        "x": 162.9,
+                        "y": 96.6
+                    },
+                    "uuid": "981ad7c4-8e30-4c01-ae90-84951d184d8f"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '10 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R407",
+                    "pos": {
+                        "x": 163.9,
+                        "y": 96.6
+                    },
+                    "uuid": "a2902102-f723-4501-a42b-c132c584ce0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '0 Ω jumper resistor, 1/16 W, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R408",
+                    "pos": {
+                        "x": 164.9,
+                        "y": 96.6
+                    },
+                    "uuid": "0fab2bae-3acc-4e7f-b6ac-d1daa2033052"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '40.2 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R409",
+                    "pos": {
+                        "x": 159.9,
+                        "y": 96.6
+                    },
+                    "uuid": "7c6de200-2325-4096-822e-946a700f9691"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '5.1 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R410",
+                    "pos": {
+                        "x": 157.1,
+                        "y": 100.2
+                    },
+                    "uuid": "694d8b72-67f8-404c-b8aa-0475db4ba73b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '121 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R411",
+                    "pos": {
+                        "x": 167.1,
+                        "y": 100.3
+                    },
+                    "uuid": "b0cd2104-f98e-43d4-bada-31c37468d283"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '1 Ω ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R412",
+                    "pos": {
+                        "x": 157.1,
+                        "y": 102.2
+                    },
+                    "uuid": "7d998f31-9e71-4b2d-8555-c2d6e75b1917"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '1 Ω ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R413",
+                    "pos": {
+                        "x": 157.1,
+                        "y": 101.2
+                    },
+                    "uuid": "eb2b4866-43ce-4555-880d-2cee9bcf8c81"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '42V VIN, 2.2MHz single-phase boost controller with VOUT tracking and I2C', Schematic: 'Automotive synchronous boost controller, 42 V input, 2.2 MHz, VOUT tracking, I2C, VQFN-32 5x5 mm')",
+            "items": [
+                {
+                    "description": "Footprint U401",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 101.1
+                    },
+                    "uuid": "0bd90ca1-0a05-4061-b704-9df9391922c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '47uF 50V Electrolytic', Schematic: '47 µF ±20% 50 V aluminium electrolytic capacitor, low ESR, 105 °C, 6.3x5.8 mm SMD')",
+            "items": [
+                {
+                    "description": "Footprint C501",
+                    "pos": {
+                        "x": 134.65,
+                        "y": 113.85
+                    },
+                    "uuid": "1567e134-11fa-47e7-b0cb-481979fc977c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '47uF 50V Electrolytic', Schematic: '47 µF ±20% 50 V aluminium electrolytic capacitor, low ESR, 105 °C, 6.3x5.8 mm SMD')",
+            "items": [
+                {
+                    "description": "Footprint C502",
+                    "pos": {
+                        "x": 141.85,
+                        "y": 113.85
+                    },
+                    "uuid": "4530ddbf-408d-41f3-b0bf-7ecfe1486d75"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '1 µF ±10% 100V Ceramic Capacitor X7R 0805 (2012 Metric)', Schematic: '1 µF ±10% 100 V X7R ceramic capacitor, 0805')",
+            "items": [
+                {
+                    "description": "Footprint C503",
+                    "pos": {
+                        "x": 112.4,
+                        "y": 110.9
+                    },
+                    "uuid": "7c40a4e2-581a-4137-8cdd-f6da3adce5b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '1 µF ±10% 100V Ceramic Capacitor X7R 0805 (2012 Metric)', Schematic: '1 µF ±10% 100 V X7R ceramic capacitor, 0805')",
+            "items": [
+                {
+                    "description": "Footprint C504",
+                    "pos": {
+                        "x": 123.9,
+                        "y": 110.9
+                    },
+                    "uuid": "d5e19203-440d-4bc4-8268-4ec918973ddf"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Light emitting diode, small symbol, filled shape', Schematic: 'Red LED, 630 nm, 20 mA, 0603')",
+            "items": [
+                {
+                    "description": "Footprint D501",
+                    "pos": {
+                        "x": 102.3,
+                        "y": 76.6
+                    },
+                    "uuid": "dc69f3c1-7006-4051-95f1-2122c08a964b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '48 V ESD protection diode, unidirectional, 60 V max clamp, DFN1006-2 (0402)', Schematic: '48 V bidirectional ESD protection diode, 240 W, 60 V max clamp at 4 A, DFN1006-2')",
+            "items": [
+                {
+                    "description": "Footprint D502",
+                    "pos": {
+                        "x": 127.8,
+                        "y": 98.0
+                    },
+                    "uuid": "313a2b84-1165-4511-95d9-65264084de6c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '48 V ESD protection diode, unidirectional, 60 V max clamp, DFN1006-2 (0402)', Schematic: '48 V bidirectional ESD protection diode, 240 W, 60 V max clamp at 4 A, DFN1006-2')",
+            "items": [
+                {
+                    "description": "Footprint D503",
+                    "pos": {
+                        "x": 128.199999,
+                        "y": 108.1
+                    },
+                    "uuid": "5b98a139-2470-4034-820a-a3e5f57e192c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '48 V ESD protection diode, unidirectional, 60 V max clamp, DFN1006-2 (0402)', Schematic: '48 V bidirectional ESD protection diode, 240 W, 60 V max clamp at 4 A, DFN1006-2')",
+            "items": [
+                {
+                    "description": "Footprint D504",
+                    "pos": {
+                        "x": 116.3,
+                        "y": 98.8
+                    },
+                    "uuid": "f1ebda55-27e8-45d9-b4a8-9e2f63f5c940"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '48 V ESD protection diode, unidirectional, 60 V max clamp, DFN1006-2 (0402)', Schematic: '48 V bidirectional ESD protection diode, 240 W, 60 V max clamp at 4 A, DFN1006-2')",
+            "items": [
+                {
+                    "description": "Footprint D505",
+                    "pos": {
+                        "x": 116.8,
+                        "y": 108.3
+                    },
+                    "uuid": "78f920e1-75e5-441d-9d6c-476f44099b10"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)', Schematic: 'JST PH 2-pin header, 2.0 mm pitch, 2 A 100 V, side entry, through-hole')",
+            "items": [
+                {
+                    "description": "Footprint J501",
+                    "pos": {
+                        "x": 133.4,
+                        "y": 121.7
+                    },
+                    "uuid": "d710359d-3a5a-46d1-aa33-90c73ab6303e"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)', Schematic: 'JST PH 2-pin header, 2.0 mm pitch, 2 A 100 V, side entry, through-hole')",
+            "items": [
+                {
+                    "description": "Footprint J502",
+                    "pos": {
+                        "x": 126.0,
+                        "y": 121.7
+                    },
+                    "uuid": "f2c6c6cc-ddcc-4cf4-99c8-411e7da30cef"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)', Schematic: 'JST PH 2-pin header, 2.0 mm pitch, 2 A 100 V, side entry, through-hole')",
+            "items": [
+                {
+                    "description": "Footprint J503",
+                    "pos": {
+                        "x": 118.6,
+                        "y": 121.7
+                    },
+                    "uuid": "7dace36a-c327-4d9a-b825-edff97c45841"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)', Schematic: 'JST PH 2-pin header, 2.0 mm pitch, 2 A 100 V, side entry, through-hole')",
+            "items": [
+                {
+                    "description": "Footprint J504",
+                    "pos": {
+                        "x": 111.3,
+                        "y": 121.7
+                    },
+                    "uuid": "049a8969-19ce-415f-b35e-7fb3f50a3d60"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)', Schematic: 'JST PH 2-pin header, 2.0 mm pitch, 2 A 100 V, side entry, through-hole')",
+            "items": [
+                {
+                    "description": "Footprint J505",
+                    "pos": {
+                        "x": 163.0,
+                        "y": 121.7
+                    },
+                    "uuid": "0493c8ea-f94e-4122-ad58-1b7445559e6d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)', Schematic: 'JST PH 2-pin header, 2.0 mm pitch, 2 A 100 V, side entry, through-hole')",
+            "items": [
+                {
+                    "description": "Footprint J506",
+                    "pos": {
+                        "x": 155.6,
+                        "y": 121.7
+                    },
+                    "uuid": "3973d4e3-1814-4281-977c-040ef2b01ba8"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)', Schematic: 'JST PH 2-pin header, 2.0 mm pitch, 2 A 100 V, side entry, through-hole')",
+            "items": [
+                {
+                    "description": "Footprint J507",
+                    "pos": {
+                        "x": 148.2,
+                        "y": 121.7
+                    },
+                    "uuid": "252d4735-580a-4a46-8c37-07848ac8624c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)', Schematic: 'JST PH 2-pin header, 2.0 mm pitch, 2 A 100 V, side entry, through-hole')",
+            "items": [
+                {
+                    "description": "Footprint J508",
+                    "pos": {
+                        "x": 140.8,
+                        "y": 121.7
+                    },
+                    "uuid": "76c48641-25d6-416e-8e39-a36f86d160a3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '30 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R501",
+                    "pos": {
+                        "x": 122.4,
+                        "y": 108.7
+                    },
+                    "uuid": "2c79c80f-6f0c-46b9-a264-2c5b80aaf816"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '121 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R502",
+                    "pos": {
+                        "x": 121.4,
+                        "y": 108.7
+                    },
+                    "uuid": "64d3015c-2d9f-43f1-8cd4-057a8db573c5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '249 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R503",
+                    "pos": {
+                        "x": 123.2,
+                        "y": 97.8
+                    },
+                    "uuid": "a3ecb8b7-af0e-4cf0-9bf7-14baf12c72fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '30 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R504",
+                    "pos": {
+                        "x": 110.9,
+                        "y": 108.7
+                    },
+                    "uuid": "04eb4b20-e618-4eeb-8063-0cf02b571543"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '121 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R505",
+                    "pos": {
+                        "x": 109.9,
+                        "y": 108.7
+                    },
+                    "uuid": "f978f80f-41f3-44a2-ba7b-6e7eaacd4bcc"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '249 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R506",
+                    "pos": {
+                        "x": 111.7,
+                        "y": 97.7
+                    },
+                    "uuid": "19d9b20f-8483-43a7-9278-8e76a0c947b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '10 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R507",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 97.7
+                    },
+                    "uuid": "e37b7c84-6c51-4bcf-a376-c8dee1428f42"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '10 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R508",
+                    "pos": {
+                        "x": 110.7,
+                        "y": 97.7
+                    },
+                    "uuid": "0a142db4-f5ce-4431-af35-b006d6f2d66b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '2.2 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R509",
+                    "pos": {
+                        "x": 113.0,
+                        "y": 97.7
+                    },
+                    "uuid": "8c3470ae-ca26-478e-8db7-e2954549a780"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '2.2 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R510",
+                    "pos": {
+                        "x": 124.2,
+                        "y": 97.8
+                    },
+                    "uuid": "37f79679-e87a-4eea-8611-bbc382497e71"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'Resistor', Schematic: '1 kΩ ±1% 1/16 W thick-film resistor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint R511",
+                    "pos": {
+                        "x": 104.9,
+                        "y": 76.6
+                    },
+                    "uuid": "20b6d43c-c4e6-4685-b604-8db4c69b1b41"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '65V Four-Channel Low-side Driver', Schematic: '65 V 4-channel low-side driver, HTSSOP-20 PowerPAD')",
+            "items": [
+                {
+                    "description": "Footprint U501",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 103.5
+                    },
+                    "uuid": "e4839704-be9c-41e0-a702-3bcc6ae81bc1"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '65V Four-Channel Low-side Driver', Schematic: '65 V 4-channel low-side driver, HTSSOP-20 PowerPAD')",
+            "items": [
+                {
+                    "description": "Footprint U502",
+                    "pos": {
+                        "x": 125.5,
+                        "y": 103.5
+                    },
+                    "uuid": "01c94b4b-c1ab-452c-97f0-c1efbc2ca3f4"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'CAP CER 1UF 50V X5R 0402 (same as C102, C106, C108, C317, C409)', Schematic: '1 µF ±10% 25 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C601",
+                    "pos": {
+                        "x": 145.7,
+                        "y": 75.7
+                    },
+                    "uuid": "e2d49227-7e3b-48dd-9083-5079fc786573"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'CAP CER 4.7UF 50V X7R 1210 (same as C303-C305, C406-C408)', Schematic: '10 µF ±10% 50 V X7R ceramic capacitor, 1210')",
+            "items": [
+                {
+                    "description": "Footprint C602",
+                    "pos": {
+                        "x": 147.8,
+                        "y": 79.8
+                    },
+                    "uuid": "8c2ef6ad-22c4-4ad3-8953-defb27a18b96"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'CAP CER 1UF 50V X5R 0402 (same as C102, C106, C108, C317, C409)', Schematic: '1 µF ±10% 50 V X5R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C603",
+                    "pos": {
+                        "x": 145.7,
+                        "y": 77.6
+                    },
+                    "uuid": "0a8c7196-a870-4330-832d-d5d551f41238"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'CAP CER 0.1UF 50V X7R 0402 (BOOT1; same as C104, C401 etc.)', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C604",
+                    "pos": {
+                        "x": 139.2,
+                        "y": 81.6
+                    },
+                    "uuid": "d6f1ef18-6bbb-4f19-85b8-0448152b9eb7"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'CAP CER 0.1UF 50V X7R 0402 (BOOT2; same as C104, C401 etc.)', Schematic: '100 nF ±10% 50 V X7R ceramic capacitor, 0402')",
+            "items": [
+                {
+                    "description": "Footprint C605",
+                    "pos": {
+                        "x": 139.9,
+                        "y": 71.9
+                    },
+                    "uuid": "a2aa4346-0a66-4bc4-97e1-b59ca377c2d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: 'CAP CER 10UF 25V X5R 0603 (VCC; same as C103, C410)', Schematic: '10 µF ±20% 25 V X5R ceramic capacitor, 0603')",
+            "items": [
+                {
+                    "description": "Footprint C606",
+                    "pos": {
+                        "x": 141.1,
+                        "y": 71.3
+                    },
+                    "uuid": "bc86303d-c08d-4da9-bc62-eb86a1f9fe3d"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        },
+        {
+            "description": "Field 'Description' differs (PCB: '22 µF ±10% 25V Ceramic Capacitor X5R 1206 (3216 Metric)', Schematic: '22 µF ±10% 25 V X5R ceramic capacitor, 1206')",
+            "items": [
+                {
+                    "description": "Footprint C607",
+                    "pos": {
+                        "x": 147.4,
+                        "y": 75.1
+                    },
+                    "uuid": "eb90d4b2-d67d-4a70-8cac-16433d6efc72"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_field_mismatch"
+        }
+    ],
+    "source": "Power-5v-12v-24v.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Polygon of U209 on F.Silkscreen",
+                    "pos": {
+                        "x": 141.94,
+                        "y": 102.380001
+                    },
+                    "uuid": "3f44a5f9-9bba-41ca-8ab2-763633e37fc5"
+                },
+                {
+                    "description": "Segment of R303 on F.Silkscreen",
+                    "pos": {
+                        "x": 142.22,
+                        "y": 102.446359
+                    },
+                    "uuid": "575c26b5-c54e-4556-a6d9-c339c4c9809b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of U601",
+                    "pos": {
+                        "x": 143.0,
+                        "y": 79.93
+                    },
+                    "uuid": "5bc142c0-0136-48f6-a5a0-d188e374e8b4"
+                },
+                {
+                    "description": "Segment of U601 on F.Silkscreen",
+                    "pos": {
+                        "x": 141.2,
+                        "y": 79.399999
+                    },
+                    "uuid": "bde16920-e0c5-4b23-8f12-8efc3b47c0a1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Footprint 'Texas_PWP0020AC' does not match copy in library 'Aaron'",
+            "items": [
+                {
+                    "description": "Footprint U502",
+                    "pos": {
+                        "x": 125.5,
+                        "y": 103.5
+                    },
+                    "uuid": "01c94b4b-c1ab-452c-97f0-c1efbc2ca3f4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'SOT-563' does not match copy in library 'Package_TO_SOT_SMD'",
+            "items": [
+                {
+                    "description": "Footprint U209",
+                    "pos": {
+                        "x": 141.0,
+                        "y": 103.1
+                    },
+                    "uuid": "05cfbce1-e7f6-4194-85a1-505790bd2e87"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C410",
+                    "pos": {
+                        "x": 163.3,
+                        "y": 105.2
+                    },
+                    "uuid": "0779c9f7-b2df-4d8e-bef2-1bbaf52ab9cf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'SOT-23' does not match copy in library 'Package_TO_SOT_SMD'",
+            "items": [
+                {
+                    "description": "Footprint Q601",
+                    "pos": {
+                        "x": 119.0,
+                        "y": 116.0
+                    },
+                    "uuid": "1b053e1f-a896-411c-b737-f0e2fd75a5d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C609",
+                    "pos": {
+                        "x": 149.5,
+                        "y": 76.4
+                    },
+                    "uuid": "20f2121a-3370-46c4-a0af-2abe01f6c099"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R206",
+                    "pos": {
+                        "x": 150.6,
+                        "y": 50.1
+                    },
+                    "uuid": "2173e788-5fb4-4293-b7fc-c998200be50f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C310",
+                    "pos": {
+                        "x": 152.2,
+                        "y": 89.8
+                    },
+                    "uuid": "2526473e-650a-41e2-9bec-cb30e3f84c05"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C319",
+                    "pos": {
+                        "x": 138.4,
+                        "y": 102.8
+                    },
+                    "uuid": "26c6cd08-8717-46a2-875c-68551d56ad4a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C401",
+                    "pos": {
+                        "x": 157.9,
+                        "y": 103.4
+                    },
+                    "uuid": "277fd4ea-cb9f-4606-873e-b71bc47addb6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R207",
+                    "pos": {
+                        "x": 150.6,
+                        "y": 48.8
+                    },
+                    "uuid": "303e1bbe-8cc0-4b38-abc3-d87e79306356"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'Texas_RYQ0021B_VQFN-HR-21_3x5mm_P0.5mm' does not match copy in library 'Aaron'",
+            "items": [
+                {
+                    "description": "Footprint U601",
+                    "pos": {
+                        "x": 143.0,
+                        "y": 76.6
+                    },
+                    "uuid": "3bab784a-521e-45ff-a888-e5f5d128ade4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'PQFN-8-EP_6x5mm_P1.27mm_Generic' does not match copy in library 'Package_DFN_QFN'",
+            "items": [
+                {
+                    "description": "Footprint Q405",
+                    "pos": {
+                        "x": 164.05,
+                        "y": 115.9
+                    },
+                    "uuid": "50780584-e43f-41fe-be2c-07c29a201c38"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'D_SMA' does not match copy in library 'Diode_SMD'",
+            "items": [
+                {
+                    "description": "Footprint D206",
+                    "pos": {
+                        "x": 166.0,
+                        "y": 78.0
+                    },
+                    "uuid": "55ae5a59-8e67-40d5-b430-6c474c940a79"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'NetTie_2_0.5mm' does not match copy in library 'METUPowerLab_NetTies_SurfaceMounts'",
+            "items": [
+                {
+                    "description": "Footprint NT301",
+                    "pos": {
+                        "x": 140.3,
+                        "y": 92.35
+                    },
+                    "uuid": "61e91f03-6c0c-4ea9-9822-7c1de77f4ba1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R410",
+                    "pos": {
+                        "x": 157.1,
+                        "y": 100.2
+                    },
+                    "uuid": "694d8b72-67f8-404c-b8aa-0475db4ba73b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'L_Sunlord_MWSA0603S' does not match copy in library 'Inductor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint L601",
+                    "pos": {
+                        "x": 137.4,
+                        "y": 76.6
+                    },
+                    "uuid": "69729f65-23fd-441f-8581-0da3fb717318"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'PQFN-8-EP_6x5mm_P1.27mm_Generic' does not match copy in library 'Package_DFN_QFN'",
+            "items": [
+                {
+                    "description": "Footprint Q401",
+                    "pos": {
+                        "x": 164.05,
+                        "y": 110.0
+                    },
+                    "uuid": "78a52049-187a-4f56-ab59-0b6e149c4f01"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C220",
+                    "pos": {
+                        "x": 138.5,
+                        "y": 103.9
+                    },
+                    "uuid": "7d8d9b1c-f86c-4a97-b02c-89d33f94d36d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R412",
+                    "pos": {
+                        "x": 157.1,
+                        "y": 102.2
+                    },
+                    "uuid": "7d998f31-9e71-4b2d-8555-c2d6e75b1917"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R612",
+                    "pos": {
+                        "x": 121.3,
+                        "y": 118.0
+                    },
+                    "uuid": "8191822b-9792-42a5-9791-b38410ef5010"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R613",
+                    "pos": {
+                        "x": 122.3,
+                        "y": 116.95
+                    },
+                    "uuid": "8c1ab87f-b42a-4793-ac5c-013e733b4dec"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R302",
+                    "pos": {
+                        "x": 146.2,
+                        "y": 92.6
+                    },
+                    "uuid": "9b4f42a6-3ffe-40e5-a6ba-b8119a65290d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C413",
+                    "pos": {
+                        "x": 157.1,
+                        "y": 99.2
+                    },
+                    "uuid": "a0986093-9f88-4962-a249-1f39bdf07104"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'NetTie_2_0.5mm' does not match copy in library 'METUPowerLab_NetTies_SurfaceMounts'",
+            "items": [
+                {
+                    "description": "Footprint NT601",
+                    "pos": {
+                        "x": 142.3,
+                        "y": 70.5
+                    },
+                    "uuid": "acca9d1a-866e-4cf7-924a-047a02c416b4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C214",
+                    "pos": {
+                        "x": 105.2,
+                        "y": 89.65
+                    },
+                    "uuid": "ace88053-37d8-44ed-884b-6013cc0e929a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'CP_Elec_5x5.9' does not match copy in library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C610",
+                    "pos": {
+                        "x": 155.8,
+                        "y": 75.0
+                    },
+                    "uuid": "b0581e53-9235-4e06-a646-94a3a1e07ac2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R411",
+                    "pos": {
+                        "x": 167.1,
+                        "y": 100.3
+                    },
+                    "uuid": "b0cd2104-f98e-43d4-bada-31c37468d283"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'CP_Elec_6.3x5.8' does not match copy in library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C301",
+                    "pos": {
+                        "x": 136.3,
+                        "y": 86.2
+                    },
+                    "uuid": "c1f99959-9953-4e78-aa14-0851e8956a4c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'L_Sunlord_MWSA0603S' does not match copy in library 'Inductor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint L301",
+                    "pos": {
+                        "x": 135.4,
+                        "y": 98.5
+                    },
+                    "uuid": "cd307ebe-cbb4-4aeb-b53f-1a12d9ce76fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'Texas_RYQ0021B_VQFN-HR-21_3x5mm_P0.5mm' does not match copy in library 'Aaron'",
+            "items": [
+                {
+                    "description": "Footprint U301",
+                    "pos": {
+                        "x": 141.0,
+                        "y": 98.5
+                    },
+                    "uuid": "d0c20ce2-465c-4e14-bf59-ed52e2b9ff61"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint C604",
+                    "pos": {
+                        "x": 139.2,
+                        "y": 81.6
+                    },
+                    "uuid": "d6f1ef18-6bbb-4f19-85b8-0448152b9eb7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'D_SOD-523' does not match copy in library 'Diode_SMD'",
+            "items": [
+                {
+                    "description": "Footprint D202",
+                    "pos": {
+                        "x": 169.4,
+                        "y": 67.15
+                    },
+                    "uuid": "e4991a8d-8ee6-4f9b-a1c1-f6c8d15f07c0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R413",
+                    "pos": {
+                        "x": 157.1,
+                        "y": 101.2
+                    },
+                    "uuid": "eb2b4866-43ce-4555-880d-2cee9bcf8c81"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'R_0612_1632Metric' does not match copy in library 'Resistor_SMD'",
+            "items": [
+                {
+                    "description": "Footprint R609",
+                    "pos": {
+                        "x": 150.1,
+                        "y": 73.9
+                    },
+                    "uuid": "f0d1c0c3-6d41-49e8-a2d8-c6e52a6f01f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        }
+    ]
+}

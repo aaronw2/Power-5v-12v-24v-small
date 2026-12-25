@@ -1,0 +1,98 @@
+#VRML V2.0 utf8
+# Texas_DPY0002A_X1SON-2_1x0.6mm_P0.65mm - generated from Texas_DPY0002A_X1SON-2_1x0.6mm_P0.65mm.step (FreeCAD), units 1 = 2.54 mm
+Shape { appearance Appearance { material Material { diffuseColor 0.150 0.150 0.150 specularColor 0.1 0.1 0.1 ambientIntensity 0.3 shininess 0.1 } }
+ geometry IndexedFaceSet { solid TRUE creaseAngle 0.5 coord Coordinate { point [
+-0.19685 -0.11811 0.00787,
+-0.19685 -0.11811 0.17717,
+-0.19685 0.11811 0.00787,
+-0.19685 0.11811 0.17717,
+0.19685 -0.11811 0.17717,
+0.19685 -0.11811 0.00787,
+0.19685 0.11811 0.00787,
+0.19685 0.11811 0.17717
+] } coordIndex [
+0,1,2,-1,
+2,1,3,-1,
+4,5,6,-1,
+4,6,7,-1,
+5,4,0,-1,
+0,4,1,-1,
+7,6,2,-1,
+7,2,3,-1,
+2,6,0,-1,
+0,6,5,-1,
+7,3,1,-1,
+7,1,4,-1
+] } }
+Shape { appearance Appearance { material Material { diffuseColor 0.800 0.800 0.820 specularColor 0.6 0.6 0.6 ambientIntensity 0.3 shininess 0.6 } }
+ geometry IndexedFaceSet { solid TRUE creaseAngle 0.5 coord Coordinate { point [
+-0.17717 -0.09843 0.00000,
+-0.17717 -0.09843 0.00787,
+-0.17717 0.09843 0.00000,
+-0.17717 0.09843 0.00787,
+-0.07874 -0.09843 0.00787,
+-0.07874 -0.09843 0.00000,
+-0.07874 0.09843 0.00000,
+-0.07874 0.09843 0.00787
+] } coordIndex [
+0,1,2,-1,
+2,1,3,-1,
+4,5,6,-1,
+4,6,7,-1,
+5,4,0,-1,
+0,4,1,-1,
+7,6,2,-1,
+7,2,3,-1,
+2,6,0,-1,
+0,6,5,-1,
+7,3,1,-1,
+7,1,4,-1
+] } }
+Shape { appearance Appearance { material Material { diffuseColor 0.800 0.800 0.820 specularColor 0.6 0.6 0.6 ambientIntensity 0.3 shininess 0.6 } }
+ geometry IndexedFaceSet { solid TRUE creaseAngle 0.5 coord Coordinate { point [
+0.07874 -0.09843 0.00000,
+0.07874 -0.09843 0.00787,
+0.07874 0.09843 0.00000,
+0.07874 0.09843 0.00787,
+0.17717 -0.09843 0.00787,
+0.17717 -0.09843 0.00000,
+0.17717 0.09843 0.00000,
+0.17717 0.09843 0.00787
+] } coordIndex [
+0,1,2,-1,
+2,1,3,-1,
+4,5,6,-1,
+4,6,7,-1,
+5,4,0,-1,
+0,4,1,-1,
+7,6,2,-1,
+7,2,3,-1,
+2,6,0,-1,
+0,6,5,-1,
+7,3,1,-1,
+7,1,4,-1
+] } }
+Shape { appearance Appearance { material Material { diffuseColor 0.850 0.850 0.850 specularColor 0.1 0.1 0.1 ambientIntensity 0.3 shininess 0.1 } }
+ geometry IndexedFaceSet { solid TRUE creaseAngle 0.5 coord Coordinate { point [
+-0.15748 -0.07874 0.17717,
+-0.15748 -0.07874 0.17913,
+-0.15748 0.07874 0.17717,
+-0.15748 0.07874 0.17913,
+-0.12598 -0.07874 0.17913,
+-0.12598 -0.07874 0.17717,
+-0.12598 0.07874 0.17717,
+-0.12598 0.07874 0.17913
+] } coordIndex [
+0,1,2,-1,
+2,1,3,-1,
+4,5,6,-1,
+4,6,7,-1,
+5,4,0,-1,
+0,4,1,-1,
+7,6,2,-1,
+7,2,3,-1,
+2,6,0,-1,
+0,6,5,-1,
+7,3,1,-1,
+7,1,4,-1
+] } }

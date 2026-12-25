@@ -1,0 +1,52 @@
+# KiCad local state, locks and automatic backups
+*.kicad_prl
+*.lck
+.~lock.*
+*-backups/
+_autosave-*
+*~
+*.bak
+fp-info-cache
+/backup-*/
+
+# Manufacturer PDFs: not ours to redistribute (links in README.md)
+/Datasheets/
+/TI-36V-Supply.pdf
+
+# Generated or superseded files
+/fab/
+/bom/*
+!/bom/ibom.html
+!/bom/*_BOM_*.xlsx
+/Power-5v-12v-24v.pdf
+/heatmap_*.png
+/datasheet/build/
+*.wrz
+/Power-5v-12v-24v.kicad_pcb.zip
+/database/
+/nextpcb/
+__pycache__/
+
+# Generated case files (enclosure/make_case.py)
+/enclosure/*.stl
+/enclosure/order/
+/enclosure/*.step
+/enclosure/*.dxf
+/enclosure/*.png
+/enclosure/plate_drawing.pdf
+/enclosure/*.FCStd
+/enclosure/*.FCBak
+/enclosure/*.glb
+/*_drc_violations.json
+
+# Local only: snapshots, tool logs, backups, working notes and order files
+/snapshots/
+/logs/
+/enclosure/backup-*/
+/placement/backup-*.zip
+/placement/before-placement.*
+/design-review/2026-12-21-kit/
+/HANDOFF.md
+/*_ORDER.md
+/bom/*.xlsx
+/bom/*.py

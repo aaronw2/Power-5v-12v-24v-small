@@ -1,0 +1,39 @@
+** Drc report for Power-5v-12v-24v.kicad_pcb **
+** Created on 2026-12-21T12:57:38 **
+** Report includes: Errors **
+
+** Found 5 DRC violations **
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.0300 mm, 100.8500 mm): Pad 2 [GND2] of NT401 on F.Cu
+    @(160.1000 mm, 100.3500 mm): Pad 3 [/Power Supply 36V/COMP_36] of U401 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.0300 mm, 100.8500 mm): Pad 2 [GND2] of NT401 on F.Cu
+    @(160.1000 mm, 101.3500 mm): Pad 5 [/Power Supply 36V/CSN_36] of U401 on F.Cu
+[clearance]: Clearance violation ( clearance 0.1270 mm; actual 0.1250 mm)
+    Local override; error
+    @(160.0300 mm, 100.8500 mm): Pad 2 [GND2] of NT401 on F.Cu
+    @(160.1000 mm, 100.3500 mm): Pad 3 [/Power Supply 36V/COMP_36] of U401 on F.Cu
+[clearance]: Clearance violation ( clearance 0.1270 mm; actual 0.1250 mm)
+    Local override; error
+    @(160.0300 mm, 100.8500 mm): Pad 2 [GND2] of NT401 on F.Cu
+    @(160.1000 mm, 101.3500 mm): Pad 5 [/Power Supply 36V/CSN_36] of U401 on F.Cu
+[hole_clearance]: Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1300 mm)
+    Rule: board setup constraints hole; error
+    @(161.0300 mm, 101.0000 mm): Polygon [<no net>] of NT401 on F.Cu
+    @(160.9000 mm, 100.4700 mm): PTH pad 33 [GND] of U401
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Silkscreen clipped by board edge
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
