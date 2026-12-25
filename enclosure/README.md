@@ -14,6 +14,7 @@ must be 1.0 mm (0.04 in) or shorter. Untrimmed JST pins (1.8 mm /
 |-----------------------|---------------------------------------------|
 | `cover.stl`           | Cover with vents, windows, labels and bumps |
 | `order/cover_plain.stl` | The same cover without the engraved labels (see [Wall thickness](#wall-thickness)) |
+| `order/cover_jlc.step` | The cover for JLC3DP, with fewer, larger labels (see [JLC3DP](#jlc3dp)) |
 | `labels.stl`          | Label inlays, for a second color (optional) |
 | `plate_aluminum.dxf`  | 2 mm (0.08 in) aluminum base plate          |
 | `base_frame.stl`      | Plastic spacer between cover and plate, and the strip below the antenna |
@@ -233,8 +234,8 @@ of the Delta's.
   5); the hole size isn't given, so check that M1.6 screws pass.
 - **Buttons and status LED:** SW202 (BOOT), SW201 (RESET) and D201 (status
   LED) were moved on the board out from under the blower (2026-12-21). BOOT
-  and RST have pen holes below the ESP32, at (15.6, 29.6) and
-  (22.2, 29.6) mm; D201 shows through its own round window as STATUS
+  and RST have pen holes below the ESP32, at (15.6, 27.9) and
+  (22.2, 27.9) mm; D201 shows through its own round window as STATUS
   (see [Status LEDs and light pipes](#status-leds-and-light-pipes)).
 - **Connector:** J602 on the board is a JST SUR 4-pin (SM04B-SURS-TF),
   side entry, at the left edge just below the blower, its mouth facing
@@ -393,6 +394,44 @@ engineers' review and without duty:
 DHL to the US was $26.55 for each of the two quotes. $12.45 is the minimum
 per file, so the ten parts as separate files would cost about $126 instead
 of $51.65. PCBWay may ask for that if it doesn't accept grouped parts.
+
+### JLC3DP
+
+Send `order/jlc3dp_parts.zip`: ten STEP files, one part each, because
+JLC3DP wants one model per file. Order one of each in **MJF PA12-HP nylon**
+(black, or natural gray). Their
+[design rules](https://jlc3dp.com/help/article/3d-printing-design-guideline)
+on 2026-12-25, against this case:
+
+| Rule | This case |
+|------|-----------|
+| Engraving 0.8 mm (0.031 in) wide and deep | `cover_jlc`: 0.8 mm strokes, and 0.8 mm or more of lid between them. The normal cover has 0.55 mm strokes: don't send it |
+| Wall 1.0 mm (0.039 in) minimum; more than 1.2 mm (0.047 in) advised, and 1.5 to 2 mm for large walls | Outer walls and lid 2.0 mm, 1.2 mm above L401 and J602. The thinnest are short webs of 1.0 to 1.1 mm: between the fan and motor windows, beside the screw holes and in the USB-C hood. They may ask you to accept these |
+| Holes 1.5 mm (0.059 in) or larger | The four light-pipe holes are 1.0 mm and can come out closed. They are drilled by hand anyway |
+| Tolerance ±0.3 mm (0.012 in) | Allowed for by the 0.5 mm (0.02 in) gap around the board |
+
+The capitals of `cover_jlc` are 4.2 mm (0.165 in) tall, so the fan and motor
+numbers don't fit. Both groups run 4, 3, 2, 1 from left to right.
+"MOTORS" is "MOTOR".
+
+**JLC3DP's automatic price on 2026-12-25,** for one case in black, before its
+engineers' review: $17.37 (cover $7.35, the nine small parts $10.02), printed
+in 3 days, plus an estimated $3.12 for the slowest shipping. The aluminum plate
+is not included.
+
+**The plate at JLCCNC** (same company, separate order pages). Upload
+`order/plate_aluminum.step` and attach `order/plate_drawing.pdf` under
+"Threads". Automatic prices on 2026-12-25 for one plate, anodized matte black,
+before manual review and without shipping. Neither price changed when the threads
+were selected, so the review may add to it:
+
+| Service | Material | Price | Build time |
+|---------|----------|-------|------------|
+| [Sheet metal](https://jlccnc.com/sheet-metal-quote) | 5052, listed as temper O (soft) | $8.02 | 4 days |
+| [CNC](https://jlccnc.com/cnc-machining-quote), bead blasted | 6061-T6 | $19.34 | 6 days |
+
+6061-T6 is the better choice: the 16 M2 threads are only 2 mm (0.08 in) deep and
+strip more easily in soft 5052.
 
 **Plate:** It is 111.2 × 103.0 mm (4.38 × 4.06 in) and weighs about 51 g (1.8 oz).
 Without the plate, order `base_vented.stl` instead of

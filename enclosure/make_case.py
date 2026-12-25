@@ -43,6 +43,7 @@ TOP = 9.7  # with plate and bumps, the case is 14.5 mm high
 LID_IN = TOP - 2.0  # underside of the lid
 CUT = 0.8  # label depth
 RIDGE = 0.5  # narrowest engraved stroke and lid between strokes
+JLC = 0.8  # the same limit at JLC3DP, for cover_jlc
 VENT_TOP = LID_IN - 0.7  # upper end of the slots in the side walls
 INSERT = 6.4  # depth of the holes for the 5.7 mm long M3 inserts
 MIN_WALL = 1.0  # print services ask for 1 mm walls everywhere
@@ -232,14 +233,14 @@ def slot(x0, x1, y0, y1, z0, z1):
     return rounded(x0, x1, y0, y1, z0, z1, r * 0.98)
 
 
-def text(s, x, y, cap, align="c", rot=0):
+def text(s, x, y, cap, align="c", rot=0, font=()):
     """Label solid, cut into the lid. x, y: anchor and vertical center.
     rot=90: reads from bottom to top, centered on x, y.
     Single-line letters drawn by a round PEN (stroke_font.py), so no
     stroke is under 0.5 mm. Gaps under 0.5 mm (the sharp inside corners)
     are cut away too: the outline grows by 0.25 mm and shrinks back."""
     solids = []
-    g = outline(s, cap, RIDGE)
+    g = outline(s, cap, *(font or (RIDGE,)))
     for poly in getattr(g, "geoms", [g]):
         wires = [Part.makePolygon([V(x, y, 0) for x, y in ring.coords])
                  for ring in [poly.exterior] + list(poly.interiors)]
@@ -302,6 +303,38 @@ def labels():
     return Part.makeCompound(t)
 
 
+def labels_jlc():
+    """The labels for JLC3DP, which asks for engraving 0.8 mm wide and
+    deep: a 0.8 mm pen and 0.8 mm of lid between strokes. That needs
+    capitals of 4.2 mm, so the fan and motor numbers don't fit (they run
+    4, 3, 2, 1 from left to right in both groups)."""
+    f = (JLC, JLC, JLC + 0.05)  # ridge, pen, gap between letters
+
+    def tx(s, x, y, align="c"):
+        return text(s, x, y, 4.2, align, 0, f)
+
+    t = [
+        tx("USB-C", 0.6, 23.4, "l"),
+        tx("PD", 15.2, 10.3, "l"),
+        tx("SETUP", 15.2, 15.4, "l"),
+        tx("POWER", 34.5, 28.4),
+        tx("5V 12V 36V", 34.0, 34.1),
+        tx("5V I/O", 57.0, 8.5),
+        tx("FANS 12V", 20.2, 87.1),
+        tx("MOTOR 36V", 53.9, 87.1),
+    ]
+    for cx, _ in FANS + MOTORS:
+        t += plus(cx - 2.0, 82.75, 1.1, JLC) + minus(cx + 2.0, 82.75, 1.1, JLC)
+    for cy, n in RIGHT:
+        t += [tx(n.split()[0], 72.6, cy, "r")]
+        t += plus(75.6, cy + 1.6, 1.0, JLC) + minus(75.6, cy - 1.6, 1.0, JLC)
+    check_labels(t)
+    # Pin 1 dots, 0.85 mm from their windows
+    for x, y in ((67.9, 26.15), (67.9, 19.5), (56.3, 14.6), (67.9, 9.1)):
+        t.append(cyl(x, y, 1.3, TOP - CUT, TOP))
+    return Part.makeCompound(t)
+
+
 def check_labels(t):
     """No label within MIN_WALL of a pocket: the lid under a label is
     only TOP - CUT - pocket height thick."""
@@ -317,13 +350,13 @@ def check_labels(t):
                       % (x, y, max(gx, gy)))
 
 
-def plus(x, y, r=1.0):
-    v = box(x - 0.3, x + 0.3, y - r, y + r, TOP - CUT, TOP)
-    return [v.fuse(minus(x, y, r)[0]).removeSplitter()]
+def plus(x, y, r=1.0, w=0.6):
+    v = box(x - w / 2, x + w / 2, y - r, y + r, TOP - CUT, TOP)
+    return [v.fuse(minus(x, y, r, w)[0]).removeSplitter()]
 
 
-def minus(x, y, r=1.0):
-    return [box(x - r, x + r, y - 0.3, y + 0.3, TOP - CUT, TOP)]
+def minus(x, y, r=1.0, w=0.6):
+    return [box(x - r, x + r, y - w / 2, y + w / 2, TOP - CUT, TOP)]
 
 
 def slots_x(xa, xb):
@@ -498,7 +531,7 @@ def cover(lab):
     c.append(cyl(*D201, D201_HOLE, LID_IN - 1, TOP + 1))
     # BOOT (SW202) and RESET (SW201): press with a pen
     for x in (15.6, 22.2):
-        c.append(cyl(x, 29.6, 2.6, LID_IN - 1, TOP + 1))
+        c.append(cyl(x, 27.9, 2.6, LID_IN - 1, TOP + 1))
     s = fan_mount(s.cut(Part.makeCompound(c)))
     return s.multiFuse(fins(s, lab)).cut(lab).removeSplitter()
 
@@ -774,6 +807,7 @@ def order_files(parts, low, cap):
     d = os.path.join(OUT, "order")
     os.makedirs(d, exist_ok=True)
     prints = {"cover": parts["cover"], "cover_plain": parts["cover_plain"],
+              "cover_jlc": parts["cover_jlc"],
               "base_frame": parts["base_frame"]}
     for n, a, b in zip(("clamp_bottom", "clamp_signals_5V_12V",
                         "clamp_36V", "usb_hood"), low, cap):
@@ -797,6 +831,12 @@ def order_files(parts, low, cap):
         z.write(os.path.join(d, "cover.step"), "cover.step")
         for n in ("base_frame.stl", "clamps_lower.stl", "clamps_upper.stl"):
             z.write(os.path.join(OUT, n), n)
+    # JLC3DP: no such minimum, so one file per part
+    with zipfile.ZipFile(os.path.join(d, "jlc3dp_parts.zip"), "w",
+                         zipfile.ZIP_DEFLATED) as z:
+        for n in prints:
+            if n not in ("cover", "cover_plain"):
+                z.write(os.path.join(d, n + ".step"), n + ".step")
 
 
 def save(s, path):
@@ -849,6 +889,8 @@ def main():
         # letters are the only parts of the case thinner than MIN_WALL
         "cover_plain": cover(Part.makeCompound(
             [box(-50, -49, -50, -49, TOP - CUT, TOP)])),
+        # Wider labels, for JLC3DP
+        "cover_jlc": cover(labels_jlc()),
         "labels": lab,
         "base_vented": base_vented(),
         "base_frame": frame(),
@@ -877,6 +919,7 @@ def main():
     dxf(OUT + "plate_aluminum.dxf", plate(False))
     check(parts, low, cap)
     check_pipes(parts["cover"], parts["light_pipes"])
+    assert len(parts["cover_jlc"].Solids) == 1, "cover_jlc"
     order_files(parts, low, cap)
     doc.recompute()
     doc.saveAs(OUT + "case.FCStd")

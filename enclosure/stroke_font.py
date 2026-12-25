@@ -90,37 +90,37 @@ GLYPHS = {
 }
 
 
-def width(s, cap):
+def width(s, cap, pen=PEN, spacing=SPACING):
     """Outer width of s in mm, pen included."""
-    k = cap - PEN
+    k = cap - pen
     return sum(GLYPHS[c][0] * k for c in s) + (len(s) - 1) * \
-        (PEN + SPACING) + PEN
+        (pen + spacing) + pen
 
 
-def layout(s, cap):
+def layout(s, cap, pen=PEN, spacing=SPACING):
     """Polylines in mm for s with capitals cap mm tall, pen included.
     Starts at x = 0 (the outer edge of the first stroke), baseline's outer
     edge at y = 0 (y up)."""
-    k = cap - PEN
-    r = PEN / 2
+    k = cap - pen
+    r = pen / 2
     x, out = r, []
     for c in s.upper():
         if c not in GLYPHS:
             raise KeyError("stroke_font has no glyph for %r" % c)
         w, lines = GLYPHS[c]
         out += [[(x + px * k, r + py * k) for px, py in ln] for ln in lines]
-        x += w * k + PEN + SPACING
+        x += w * k + pen + spacing
     return out
 
 
-def outline(s, cap, ridge=0.5):
+def outline(s, cap, ridge=0.5, pen=PEN, spacing=SPACING):
     """Area to engrave, a shapely (Multi)Polygon in mm, y up. Gaps narrower
     than ridge (the sharp inside corners) are filled: the area grows by
     ridge / 2 and shrinks back."""
-    r = PEN / 2
+    r = pen / 2
     parts = [LineString(ln).buffer(r, quad_segs=16) if len(ln) > 1
              else Point(ln[0]).buffer(r, quad_segs=16)
-             for ln in layout(s, cap)]
+             for ln in layout(s, cap, pen, spacing)]
     a = unary_union(parts)
     a = a.buffer(ridge / 2, quad_segs=16).buffer(-ridge / 2, quad_segs=16)
     # Fewer points (each is an edge in the STEP file): within 5 um
