@@ -503,6 +503,20 @@ pin 1. Use tweezers or a pen for RESET, BOOT and the DIP switch.
   The nearest metal beside the antenna is 22.6 mm (0.89 in) away on the
   USB-C side and 31 mm (1.22 in) on the other side, apart from one M3
   screw at 23 mm (0.9 in). The module needs 15 mm (0.59 in).
+- **Antenna, right side:** the module's feed point is on the right.
+  [Espressif](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/pcb-layout-design.html)
+  asks for 15 mm (0.59 in) clear on the left, and for the board to end within
+  2 mm (0.08 in) of the module on the right. Board 1.1.1 has 15.1 mm (0.59 in)
+  without copper on the left, and no copper on the right out to the board edge.
+  But the bare board goes on for 28 mm (1.1 in) there, and the antenna is level
+  with the board edge instead of past it, so expect somewhat less range.
+  Keep wires, batteries and other metal away from the top edge of the case,
+  above all its right corner, and lead the right-hand wires down.
+- **With an iPhone:** the ESP32-S3 has Bluetooth LE only, so the iPhone needs an
+  app that uses it, and 2.4 GHz Wi-Fi only. To join the hotspot of an iPhone 12
+  or later, turn on "Maximize Compatibility" there. The range in the case
+  hasn't been measured: test it with the phone where it will be used and the
+  costume on, because the body blocks the signal too.
 
 ## Estimated temperatures
 
