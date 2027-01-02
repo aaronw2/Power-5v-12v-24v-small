@@ -9,7 +9,7 @@
 		(rev "1.1.0")
 	)
 	(lib_symbols
-		(symbol "Aaron:L"
+		(symbol "Device:L"
 			(pin_numbers
 				(hide yes)
 			)
@@ -15072,7 +15072,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Aaron:LED_WS2812_2020"
+		(property "Footprint" "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm"
 			(at 34.29 187.96 0)
 			(hide yes)
 			(show_name no)
@@ -15408,7 +15408,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Aaron:L")
+		(lib_id "Device:L")
 		(at 69.85 125.73 90)
 		(unit 1)
 		(body_style 1)

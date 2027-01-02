@@ -9,7 +9,7 @@
 		(rev "1.1.0")
 	)
 	(lib_symbols
-		(symbol "Aaron:L"
+		(symbol "Device:L"
 			(pin_numbers
 				(hide yes)
 			)
@@ -4476,7 +4476,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Aaron:L")
+		(lib_id "Device:L")
 		(at 95.25 74.93 90)
 		(unit 1)
 		(body_style 1)
